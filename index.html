@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enverde Logo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+            gap: 60px;
+            padding: 60px 20px;
+            font-family: 'Outfit', -apple-system, sans-serif;
+        }
+
+        /* Main Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .flame {
+            width: 70px;
+            height: auto;
+            flex-shrink: 0;
+        }
+
+        .flame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 2px 8px rgba(46, 125, 50, 0.2));
+        }
+
+        .text {
+            font-size: 115px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            line-height: 1;
+            font-family: 'Questrial', sans-serif;
+            position: relative;
+            display: flex;
+            align-items: baseline;
+        }
+
+        /* Text with uniform color */
+        .text-en {
+            color: #3b4a58;
+        }
+
+        .text-first-e {
+            background: linear-gradient(to bottom, #3b4a58 0%, #3b4a58 50%, #297132 50%, #297132 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-verde {
+            color: #3b4a58;
+        }
+
+        .text-verde-last-e {
+            background: linear-gradient(to bottom, #3b4a58 0%, #3b4a58 50%, #297132 50%, #297132 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-first-e-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 1em;
+        }
+
+        .leaf-replace {
+            display: inline-block;
+            width: 0.8em;
+            height: 1em;
+            background-color: #6FB070;
+            -webkit-mask-image: url('leaf.png');
+            mask-image: url('leaf.png');
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            vertical-align: baseline;
+        }
+
+        .text-verde-second-e-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .leaf-above {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: #6FB070;
+            -webkit-mask-image: url('leaf.png');
+            mask-image: url('leaf.png');
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            top: 10px;
+            left: 60%;
+            transform: translateX(-50%) rotate(-10deg);
+            z-index: 10;
+        }
+
+        /* nV fusion */
+        .text-nv {
+            position: relative;
+            display: inline-flex;
+            align-items: baseline;
+        }
+
+        .text-nv .letter-n {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+        }
+
+        .text-nv .letter-v {
+            position: relative;
+            margin-left: 0.05em;
+            z-index: 2;
+            display: inline-block;
+        }
+
+        .text-nv .leaf-v {
+            display: inline-block;
+            width: 35px;
+            height: 220px;
+            background-color: #6FB070;
+            -webkit-mask-image: url('leaf.png');
+            mask-image: url('leaf.png');
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            position: relative;
+            margin-left: -85px;
+            margin-right: 46px;
+            transform: rotate(-25deg);
+            transform-origin: top center;
+            z-index: 3;
+            top: 84px;
+        }
+
+        .text-nv .leaf-v:empty::before {
+            content: '';
+        }
+
+        /* Leaf decoration */
+        .leaf-decoration {
+            display: inline-block;
+            font-size: 0.7em;
+            color: #6b9e3e;
+            vertical-align: baseline;
+            margin-left: -0.15em;
+            transform: rotate(-25deg);
+            transform-origin: center;
+            position: relative;
+            top: -0.1em;
+        }
+
+        /* Pattern mode specific */
+        body.pattern-mode .text-en,
+        body.pattern-mode .text-first-e,
+        body.pattern-mode .text-verde,
+        body.pattern-mode .text-verde-last-e {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Pattern version */
+        body.pattern-mode .text-en::before,
+        body.pattern-mode .text-first-e::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: url('symbol.png') repeat;
+            background-size: 320px auto;
+            background-position: 0 50%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: contrast(2) brightness(0.7) saturate(1.4);
+            mix-blend-mode: multiply;
+            pointer-events: none;
+        }
+
+        /* Flag texture for "Verde" */
+        body.pattern-mode .text-verde::before,
+        body.pattern-mode .text-verde-last-e::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: url('flag.jpg') center/cover;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: contrast(1.1) brightness(0.95) saturate(1.1);
+            pointer-events: none;
+        }
+
+        /* Prevent pattern overflow */
+        body.pattern-mode .text-en,
+        body.pattern-mode .text-first-e,
+        body.pattern-mode .text-verde,
+        body.pattern-mode .text-verde-last-e {
+            overflow: hidden;
+        }
+
+        /* Controls */
+        .controls {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .control-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn:hover {
+            border-color: #2E7D32;
+            color: #2E7D32;
+        }
+
+        .btn.active {
+            background: #2E7D32;
+            border-color: #2E7D32;
+            color: white;
+        }
+
+        .bg-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .bg-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .bg-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .bg-btn.active {
+            border-color: #2E7D32;
+            border-width: 3px;
+        }
+
+        .bg-btn.active::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #2E7D32;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .bg-white { background: #ffffff; }
+        .bg-light { background: #f8fafc; }
+        .bg-cream { background: #fef3e2; }
+        .bg-green { background: #e8f5e9; }
+        .bg-dark { background: #1e293b; }
+        .bg-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+
+        /* Background overrides */
+        body.bg-white { background: #ffffff; }
+        body.bg-light { background: #f8fafc; }
+        body.bg-cream { background: #fef3e2; }
+        body.bg-green { background: #e8f5e9; }
+        body.bg-dark {
+            background: #1e293b;
+        }
+        body.bg-dark .controls {
+            background: #334155;
+        }
+        body.bg-dark .control-label {
+            color: #cbd5e1;
+        }
+        body.bg-dark .btn {
+            background: #475569;
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+        body.bg-dark .btn:hover {
+            border-color: #43A047;
+            color: #81C784;
+        }
+        body.bg-dark .btn.active {
+            background: #43A047;
+            border-color: #43A047;
+        }
+        body.bg-dark .text-en {
+            color: #94a3b8;
+        }
+
+        body.bg-dark .text-first-e {
+            background: linear-gradient(to bottom, #94a3b8 0%, #94a3b8 50%, #8bc34a 50%, #8bc34a 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.bg-dark .text-verde {
+            color: #94a3b8;
+        }
+
+        body.bg-dark .text-verde-last-e {
+            background: linear-gradient(to bottom, #94a3b8 0%, #94a3b8 50%, #8bc34a 50%, #8bc34a 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.bg-dark.pattern-mode .text-en::before {
+            filter: brightness(1.35) contrast(1.15) saturate(1.3);
+        }
+
+        body.bg-dark.pattern-mode .text-verde::before {
+            filter: contrast(1.2) brightness(1.1) saturate(1.2);
+        }
+        body.bg-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        body.bg-gradient .text-en {
+            color: #e2e8f0;
+        }
+
+        body.bg-gradient .text-first-e {
+            background: linear-gradient(to bottom, #e2e8f0 0%, #e2e8f0 50%, #a5d6a7 50%, #a5d6a7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.bg-gradient .text-verde {
+            color: #e2e8f0;
+        }
+
+        body.bg-gradient .text-verde-last-e {
+            background: linear-gradient(to bottom, #e2e8f0 0%, #e2e8f0 50%, #a5d6a7 50%, #a5d6a7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.bg-gradient.pattern-mode .text-en::before {
+            filter: brightness(1.4) contrast(1.2) saturate(1.3);
+        }
+
+        body.bg-gradient.pattern-mode .text-verde::before {
+            filter: contrast(1.15) brightness(1.2) saturate(1.15);
+        }
+
+        /* Info box */
+        .info {
+            max-width: 700px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        body.bg-dark .info {
+            background: #334155;
+        }
+
+        .info h2 {
+            font-size: 18px;
+            font-weight: 500;
+            color: #2d3748;
+            margin-bottom: 15px;
+            letter-spacing: 0.02em;
+        }
+
+        body.bg-dark .info h2 {
+            color: #f1f5f9;
+        }
+
+        .info p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        body.bg-dark .info p {
+            color: #cbd5e1;
+        }
+
+        .info strong {
+            color: #2E7D32;
+            font-weight: 600;
+        }
+
+        body.bg-dark .info strong {
+            color: #81C784;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                gap: 40px;
+                padding: 40px 20px;
+            }
+
+            .logo {
+                gap: 18px;
+            }
+
+            .flame {
+                width: 55px;
+            }
+
+            .text {
+                font-size: 78px;
+            }
+
+            body.pattern-mode .text-en::before,
+            body.pattern-mode .text-verde::before {
+                background-size: 220px auto;
+            }
+
+            .controls {
+                padding: 20px 25px;
+                gap: 15px;
+            }
+
+            .info {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .flame {
+                width: 42px;
+            }
+
+            .text {
+                font-size: 56px;
+            }
+
+            body.pattern-mode .text-en::before,
+            body.pattern-mode .text-verde::before {
+                background-size: 160px auto;
+            }
+
+            .controls {
+                padding: 20px;
+            }
+
+            .btn {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+
+            .bg-btn {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-green">
+
+    <!-- Main Logo -->
+    <div class="logo">
+        <div class="flame">
+            <img src="flame.png" alt="Enverde">
+        </div>
+        <div class="text">
+            <span class="text-first-e" data-text="e">e</span>
+            <span class="text-nv">
+                <span class="letter-n text-en" data-text="n">n</span><span class="letter-v text-verde" data-text="v">v</span>
+            </span>
+            <span class="text-verde-second-e-wrapper"><span class="leaf-above"></span><span class="text-verde" data-text="e">e</span></span><span class="text-verde" data-text="rd">rd</span><span class="text-verde-last-e" data-text="e">e</span>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <!-- Style Toggle -->
+        <span class="control-label">Style:</span>
+        <button class="btn" onclick="setStyle('pattern')">Moldovan Pattern</button>
+        <button class="btn active" onclick="setStyle('simple')">Simple Clean</button>
+
+        <!-- Background Toggle -->
+        <span class="control-label" style="margin-left: 20px;">Background:</span>
+        <div class="bg-controls">
+            <div class="bg-btn bg-white" onclick="setBackground('white')" title="White"></div>
+            <div class="bg-btn bg-light" onclick="setBackground('light')" title="Light Gray"></div>
+            <div class="bg-btn bg-cream" onclick="setBackground('cream')" title="Cream"></div>
+            <div class="bg-btn bg-green active" onclick="setBackground('green')" title="Green"></div>
+            <div class="bg-btn bg-dark" onclick="setBackground('dark')" title="Dark"></div>
+            <div class="bg-btn bg-gradient" onclick="setBackground('gradient')" title="Gradient"></div>
+        </div>
+    </div>
+
+    <!-- Info -->
+    <div class="info">
+        <h2>🌿 enverde — Green Energy & Biomass</h2>
+        <p><strong>Clean typography</strong> — minimalist wordmark design</p>
+        <p><strong>Green flame</strong> — symbolizes clean energy and biomass</p>
+        <p style="margin-top: 15px; font-size: 13px; opacity: 0.7;">
+            💡 Toggle "Moldovan Pattern" style to add cultural texture
+        </p>
+    </div>
+
+    <script>
+        // Style switcher
+        function setStyle(style) {
+            const body = document.body;
+            const buttons = document.querySelectorAll('.controls .btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (style === 'pattern') {
+                body.classList.add('pattern-mode');
+            } else {
+                body.classList.remove('pattern-mode');
+            }
+        }
+
+        // Background switcher
+        function setBackground(bg) {
+            const body = document.body;
+            const bgButtons = document.querySelectorAll('.bg-btn');
+
+            // Save pattern mode state
+            const isPatternMode = body.classList.contains('pattern-mode');
+
+            // Remove all bg classes
+            body.className = body.className.replace(/bg-\w+/g, '');
+
+            // Restore pattern mode if it was active
+            if (isPatternMode) {
+                body.classList.add('pattern-mode');
+            }
+
+            // Add new bg class
+            body.classList.add('bg-' + bg);
+
+            // Update active state
+            bgButtons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '1') setStyle('pattern');
+            if (e.key === '2') setStyle('simple');
+        });
+    </script>
+
+</body>
+</html>
