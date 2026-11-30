@@ -1,632 +1,1814 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enverde Logo</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
-            gap: 60px;
-            padding: 60px 20px;
-            font-family: 'Outfit', -apple-system, sans-serif;
-        }
-
-        /* Main Logo */
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            background: transparent;
-            transition: all 0.3s ease;
-        }
-
-        .flame {
-            width: 70px;
-            height: auto;
-            flex-shrink: 0;
-        }
-
-        .flame img {
-            width: 100%;
-            height: auto;
-            display: block;
-            filter: drop-shadow(0 2px 8px rgba(46, 125, 50, 0.2));
-        }
-
-        .text {
-            font-size: 115px;
-            font-weight: 400;
-            letter-spacing: 0.02em;
-            line-height: 1;
-            font-family: 'Questrial', sans-serif;
-            position: relative;
-            display: flex;
-            align-items: baseline;
-        }
-
-        /* Text with uniform color */
-        .text-en {
-            color: #3b4a58;
-        }
-
-        .text-first-e {
-            background: linear-gradient(to bottom, #3b4a58 0%, #3b4a58 50%, #297132 50%, #297132 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .text-verde {
-            color: #3b4a58;
-        }
-
-        .text-verde-last-e {
-            background: linear-gradient(to bottom, #3b4a58 0%, #3b4a58 50%, #297132 50%, #297132 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .text-first-e-wrapper {
-            position: relative;
-            display: inline-block;
-            width: 1em;
-        }
-
-        .leaf-replace {
-            display: inline-block;
-            width: 0.8em;
-            height: 1em;
-            background-color: #6FB070;
-            -webkit-mask-image: url('leaf.png');
-            mask-image: url('leaf.png');
-            -webkit-mask-size: contain;
-            mask-size: contain;
-            -webkit-mask-repeat: no-repeat;
-            mask-repeat: no-repeat;
-            -webkit-mask-position: center;
-            mask-position: center;
-            vertical-align: baseline;
-        }
-
-        .text-verde-second-e-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-
-        .leaf-above {
-            position: absolute;
-            width: 25px;
-            height: 25px;
-            background-color: #6FB070;
-            -webkit-mask-image: url('leaf.png');
-            mask-image: url('leaf.png');
-            -webkit-mask-size: contain;
-            mask-size: contain;
-            -webkit-mask-repeat: no-repeat;
-            mask-repeat: no-repeat;
-            -webkit-mask-position: center;
-            mask-position: center;
-            top: 10px;
-            left: 60%;
-            transform: translateX(-50%) rotate(-10deg);
-            z-index: 10;
-        }
-
-        /* nV fusion */
-        .text-nv {
-            position: relative;
-            display: inline-flex;
-            align-items: baseline;
-        }
-
-        .text-nv .letter-n {
-            position: relative;
-            z-index: 1;
-            display: inline-block;
-        }
-
-        .text-nv .letter-v {
-            position: relative;
-            margin-left: 0.05em;
-            z-index: 2;
-            display: inline-block;
-        }
-
-        .text-nv .leaf-v {
-            display: inline-block;
-            width: 35px;
-            height: 220px;
-            background-color: #6FB070;
-            -webkit-mask-image: url('leaf.png');
-            mask-image: url('leaf.png');
-            -webkit-mask-size: contain;
-            mask-size: contain;
-            -webkit-mask-repeat: no-repeat;
-            mask-repeat: no-repeat;
-            -webkit-mask-position: center;
-            mask-position: center;
-            position: relative;
-            margin-left: -85px;
-            margin-right: 46px;
-            transform: rotate(-25deg);
-            transform-origin: top center;
-            z-index: 3;
-            top: 84px;
-        }
-
-        .text-nv .leaf-v:empty::before {
-            content: '';
-        }
-
-        /* Leaf decoration */
-        .leaf-decoration {
-            display: inline-block;
-            font-size: 0.7em;
-            color: #6b9e3e;
-            vertical-align: baseline;
-            margin-left: -0.15em;
-            transform: rotate(-25deg);
-            transform-origin: center;
-            position: relative;
-            top: -0.1em;
-        }
-
-        /* Pattern mode specific */
-        body.pattern-mode .text-en,
-        body.pattern-mode .text-first-e,
-        body.pattern-mode .text-verde,
-        body.pattern-mode .text-verde-last-e {
-            position: relative;
-            display: inline-block;
-        }
-
-        /* Pattern version */
-        body.pattern-mode .text-en::before,
-        body.pattern-mode .text-first-e::before {
-            content: attr(data-text);
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: url('symbol.png') repeat;
-            background-size: 320px auto;
-            background-position: 0 50%;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: contrast(2) brightness(0.7) saturate(1.4);
-            mix-blend-mode: multiply;
-            pointer-events: none;
-        }
-
-        /* Flag texture for "Verde" */
-        body.pattern-mode .text-verde::before,
-        body.pattern-mode .text-verde-last-e::before {
-            content: attr(data-text);
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: url('flag.jpg') center/cover;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: contrast(1.1) brightness(0.95) saturate(1.1);
-            pointer-events: none;
-        }
-
-        /* Prevent pattern overflow */
-        body.pattern-mode .text-en,
-        body.pattern-mode .text-first-e,
-        body.pattern-mode .text-verde,
-        body.pattern-mode .text-verde-last-e {
-            overflow: hidden;
-        }
-
-        /* Controls */
-        .controls {
-            background: white;
-            padding: 25px 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            display: flex;
-            gap: 20px;
-            align-items: center;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .control-label {
-            font-size: 14px;
-            color: #64748b;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .btn {
-            padding: 10px 24px;
-            border: 2px solid #e2e8f0;
-            background: white;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            color: #64748b;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-family: 'Outfit', sans-serif;
-        }
-
-        .btn:hover {
-            border-color: #2E7D32;
-            color: #2E7D32;
-        }
-
-        .btn.active {
-            background: #2E7D32;
-            border-color: #2E7D32;
-            color: white;
-        }
-
-        .bg-controls {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .bg-btn {
-            width: 40px;
-            height: 40px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            position: relative;
-        }
-
-        .bg-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        .bg-btn.active {
-            border-color: #2E7D32;
-            border-width: 3px;
-        }
-
-        .bg-btn.active::after {
-            content: '✓';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: #2E7D32;
-            font-size: 18px;
-            font-weight: bold;
-        }
-
-        .bg-white { background: #ffffff; }
-        .bg-light { background: #f8fafc; }
-        .bg-cream { background: #fef3e2; }
-        .bg-green { background: #e8f5e9; }
-        .bg-dark { background: #1e293b; }
-        .bg-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-
-        /* Background overrides */
-        body.bg-white { background: #ffffff; }
-        body.bg-light { background: #f8fafc; }
-        body.bg-cream { background: #fef3e2; }
-        body.bg-green { background: #e8f5e9; }
-        body.bg-dark {
-            background: #1e293b;
-        }
-        body.bg-dark .controls {
-            background: #334155;
-        }
-        body.bg-dark .control-label {
-            color: #cbd5e1;
-        }
-        body.bg-dark .btn {
-            background: #475569;
-            border-color: #475569;
-            color: #e2e8f0;
-        }
-        body.bg-dark .btn:hover {
-            border-color: #43A047;
-            color: #81C784;
-        }
-        body.bg-dark .btn.active {
-            background: #43A047;
-            border-color: #43A047;
-        }
-        body.bg-dark .text-en {
-            color: #94a3b8;
-        }
-
-        body.bg-dark .text-first-e {
-            background: linear-gradient(to bottom, #94a3b8 0%, #94a3b8 50%, #8bc34a 50%, #8bc34a 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        body.bg-dark .text-verde {
-            color: #94a3b8;
-        }
-
-        body.bg-dark .text-verde-last-e {
-            background: linear-gradient(to bottom, #94a3b8 0%, #94a3b8 50%, #8bc34a 50%, #8bc34a 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        body.bg-dark.pattern-mode .text-en::before {
-            filter: brightness(1.35) contrast(1.15) saturate(1.3);
-        }
-
-        body.bg-dark.pattern-mode .text-verde::before {
-            filter: contrast(1.2) brightness(1.1) saturate(1.2);
-        }
-        body.bg-gradient {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-        body.bg-gradient .text-en {
-            color: #e2e8f0;
-        }
-
-        body.bg-gradient .text-first-e {
-            background: linear-gradient(to bottom, #e2e8f0 0%, #e2e8f0 50%, #a5d6a7 50%, #a5d6a7 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        body.bg-gradient .text-verde {
-            color: #e2e8f0;
-        }
-
-        body.bg-gradient .text-verde-last-e {
-            background: linear-gradient(to bottom, #e2e8f0 0%, #e2e8f0 50%, #a5d6a7 50%, #a5d6a7 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        body.bg-gradient.pattern-mode .text-en::before {
-            filter: brightness(1.4) contrast(1.2) saturate(1.3);
-        }
-
-        body.bg-gradient.pattern-mode .text-verde::before {
-            filter: contrast(1.15) brightness(1.2) saturate(1.15);
-        }
-
-        /* Info box */
-        .info {
-            max-width: 700px;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            text-align: center;
-        }
-
-        body.bg-dark .info {
-            background: #334155;
-        }
-
-        .info h2 {
-            font-size: 18px;
-            font-weight: 500;
-            color: #2d3748;
-            margin-bottom: 15px;
-            letter-spacing: 0.02em;
-        }
-
-        body.bg-dark .info h2 {
-            color: #f1f5f9;
-        }
-
-        .info p {
-            color: #64748b;
-            line-height: 1.7;
-            font-size: 14px;
-            margin-bottom: 10px;
-        }
-
-        body.bg-dark .info p {
-            color: #cbd5e1;
-        }
-
-        .info strong {
-            color: #2E7D32;
-            font-weight: 600;
-        }
-
-        body.bg-dark .info strong {
-            color: #81C784;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            body {
-                gap: 40px;
-                padding: 40px 20px;
-            }
-
-            .logo {
-                gap: 18px;
-            }
-
-            .flame {
-                width: 55px;
-            }
-
-            .text {
-                font-size: 78px;
-            }
-
-            body.pattern-mode .text-en::before,
-            body.pattern-mode .text-verde::before {
-                background-size: 220px auto;
-            }
-
-            .controls {
-                padding: 20px 25px;
-                gap: 15px;
-            }
-
-            .info {
-                padding: 25px 20px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .flame {
-                width: 42px;
-            }
-
-            .text {
-                font-size: 56px;
-            }
-
-            body.pattern-mode .text-en::before,
-            body.pattern-mode .text-verde::before {
-                background-size: 160px auto;
-            }
-
-            .controls {
-                padding: 20px;
-            }
-
-            .btn {
-                padding: 8px 16px;
-                font-size: 12px;
-            }
-
-            .bg-btn {
-                width: 35px;
-                height: 35px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enverde — Defrișări și biomasă în Republica Moldova</title>
+<meta name="description" content="Enverde defrișează cu utilaj propriu livezi bătrâne și terenuri năpădite din Moldova: scoatere din rădăcină, tocare pe loc, transport. Vindem tocătura ca biomasă.">
+<link rel="canonical" href="https://enverde.md/">
+<link rel="alternate" hreflang="ro" href="https://enverde.md/">
+<link rel="alternate" hreflang="ru" href="https://enverde.md/ru/">
+<link rel="alternate" hreflang="en" href="https://enverde.md/en/">
+<link rel="alternate" hreflang="x-default" href="https://enverde.md/">
+<meta name="theme-color" content="#0F5130">
+<meta property="og:site_name" content="Enverde">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_MD">
+<meta property="og:url" content="https://enverde.md/">
+<meta property="og:title" content="Enverde — Livada bătrână pleacă. Terenul rămâne.">
+<meta property="og:description" content="Defrișări, scoatere din rădăcină și biomasă în Republica Moldova, cu lanț complet de utilaje proprii.">
+<meta property="og:image" content="https://enverde.md/media/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Enverde">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enverde — Livada bătrână pleacă. Terenul rămâne.">
+<meta name="twitter:description" content="Defrișări, scoatere din rădăcină și biomasă în Republica Moldova, cu lanț complet de utilaje proprii.">
+<meta name="twitter:image" content="https://enverde.md/media/og-image.jpg">
+
+<!--
+  ═══ DIRECTION CONTRACT ══════════════════════════════════════════════════
+  THESIS: A field equipment dossier, not a green-energy brochure. Enverde owns
+  the machine chain that turns a dead orchard into fuel. Refuses the category
+  page (drone-green fields, sage + cream, leaf icons, soft rounded cards,
+  counting-up stats) and its industrial opposite (black + hazard stripes).
+
+  OWN-WORLD: The machine data plate. Cold document plate (#E3E7E2) and graphite
+  ink against drenched machine-paint green (#0F5130) with silkscreen white;
+  hydraulic orange (#F2540B) reserved strictly for what is in motion. Archivo
+  stamped wide caps, Martian Mono plate labels and engineering numerics. Hard
+  edges, hairline rules, corner ticks, offset panel shadows. No radii anywhere.
+
+  STORY: A landowner with a dead orchard sees the whole chain, machine by
+  machine, understands Enverde takes the wood because the wood is its own
+  feedstock, and asks for a site assessment.
+
+  FIRST VIEWPORT: Full-bleed field video — MUS-MAX blowing chips into a MAN.
+  Stamped two-line headline lower-left under an orange rule, primary action
+  beneath it, the real machine roster ruled along the bottom edge.
+
+  FORM: Machine data plate / operator's manual — candidate 3 of the grounded
+  list, seed 8bbebdf0; staged as the diffuse-to-stream capture column running
+  from the hero's chip stream down to the contact terminus.
+  ═════════════════════════════════════════════════════════════════════════
+-->
+
+<script type="application/ld+json" id="ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://enverde.md/#organization",
+      "name": "Enverde",
+      "url": "https://enverde.md/",
+      "email": "info@enverde.md",
+      "slogan": "Energia naturii",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "info@enverde.md",
+        "areaServed": "MD",
+        "availableLanguage": ["ro", "ru", "en"]
+      },
+      "logo": { "@type": "ImageObject", "url": "https://enverde.md/icons/icon-512.png", "width": 512, "height": 512 },
+      "image": "https://enverde.md/media/hero-poster.jpg",
+      "areaServed": { "@type": "Country", "name": "Republica Moldova" },
+      "sameAs": ["https://www.tiktok.com/@enverde.md"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://enverde.md/#website",
+      "url": "https://enverde.md/",
+      "name": "Enverde",
+      "inLanguage": "ro",
+      "publisher": { "@id": "https://enverde.md/#organization" }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://enverde.md/#business",
+      "name": "Enverde",
+      "url": "https://enverde.md/",
+      "email": "info@enverde.md",
+      "image": "https://enverde.md/media/hero-poster.jpg",
+      "description": "Defrișarea livezilor bătrâne, scoaterea pomilor din rădăcină, curățarea terenurilor agricole și prelucrarea biomasei în Republica Moldova, cu lanț complet de utilaje proprii.",
+      "parentOrganization": { "@id": "https://enverde.md/#organization" },
+      "areaServed": { "@type": "Country", "name": "Republica Moldova" },
+      "knowsAbout": [
+        "defrișarea livezilor", "scoaterea pomilor din rădăcină", "tocarea biomasei",
+        "plantații energetice de salcie", "plop energetic", "tocătură din lemn",
+        "curățarea terenurilor agricole"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicii Enverde",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Recoltarea plantațiilor energetice", "description": "Tăierea culturilor dedicate producerii de biomasă: salcie, plop energetic și alte specii cu ciclu scurt de recoltare." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Defrișarea livezilor bătrâne", "description": "Scoaterea pomilor din rădăcină, evacuarea completă a materialului și prelucrarea lemnului rezultat." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Curățarea terenurilor agricole", "description": "Eliberarea parcelelor de vegetație, tufăriș, arbuști și creșteri necontrolate." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Restaurarea terenurilor", "description": "Readucerea în circuitul agricol a terenurilor scoase temporar din exploatare." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Tocătură din lemn (biomasă)", "description": "Tocătură rezultată din livezi defrișate și din plantații energetice: salcie și plop energetic. Transport asigurat cu remorci cu podea mobilă." } }
+        ]
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="/icons/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/icons/icon-192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/icons/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="image" href="/media/hero-poster.jpg" media="(min-width: 861px)" fetchpriority="high">
+<link rel="preload" as="image" href="/media/hero-poster-portrait-sm.jpg" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Martian+Mono:wght@200..800&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════════════════════════════════
+   PLATE — tokens
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  --plate:      #E3E7E2;
+  --plate-sunk: #D2D8D1;
+  --plate-edge: #BCC4BB;
+
+  --graphite:   #10150F;
+  --graphite-2: #414A40;
+  --graphite-3: #6E786D;
+
+  --machine:    #0F5130;
+  --machine-d:  #0A3822;
+  --machine-l:  #3FA45F;
+
+  --silk:       #F2F6EF;
+  --silk-2:     #BDD0C1;
+
+  --signal:     #F2540B;
+
+  --gutter: 76px;
+  --spread: calc(var(--gutter) * .36);
+  --bleed-pad: calc(max(0px, 50% - 680px) + var(--gutter) + 28px);
+  --rule: 1px solid var(--plate-edge);
+  --rule-dark: 1px solid rgba(242,246,239,.22);
+
+  --p: 0;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--plate);
+  color:var(--graphite);
+  font-family:'Archivo',system-ui,sans-serif;
+  font-variation-settings:'wdth' 100,'wght' 400;
+  font-size:17px;line-height:1.6;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--signal);color:var(--graphite)}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+main:focus{outline:0}
+.skip{
+  position:fixed;top:0;left:0;z-index:200;transform:translateY(-120%);
+  background:var(--signal);color:var(--graphite);text-decoration:none;
+  font-family:'Martian Mono',ui-monospace,monospace;font-weight:600;font-size:.7rem;
+  letter-spacing:.14em;text-transform:uppercase;padding:14px 20px;
+}
+.skip:focus{transform:none}
+
+/* ── type primitives ──────────────────────────────────────────────────── */
+.stamp{
+  font-family:'Archivo',sans-serif;
+  font-variation-settings:'wdth' 118,'wght' 800;
+  text-transform:uppercase;
+  letter-spacing:-.014em;
+  line-height:1.02;                      /* headroom for ĂÂÎ / ȘȚ */
+}
+.label{
+  font-family:'Martian Mono',ui-monospace,monospace;
+  font-weight:500;font-size:.62rem;
+  letter-spacing:.16em;text-transform:uppercase;line-height:1.45;
+}
+.num{font-family:'Martian Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:600}
+
+/* ── layout ───────────────────────────────────────────────────────────── */
+.wrap{max-width:1360px;margin:0 auto;padding-left:calc(var(--gutter) + 28px);padding-right:36px}
+section{position:relative}
+
+.sec-head{padding:104px 0 46px}
+.sec-head .label{color:var(--graphite-3);display:flex;align-items:center;gap:14px}
+.sec-head .label::after{content:'';flex:1;height:1px;background:var(--plate-edge)}
+.sec-head h2{margin-top:22px;font-size:clamp(1.85rem,4.3vw,3.5rem)}
+.sec-head p{margin-top:20px;max-width:56ch;color:var(--graphite-2);font-size:1.02rem}
+.on-machine .sec-head .label{color:var(--silk-2)}
+.on-machine .sec-head .label::after{background:rgba(242,246,239,.2)}
+.on-machine .sec-head p{color:var(--silk-2)}
+
+.ticks{position:relative}
+.ticks::before,.ticks::after{
+  content:'';position:absolute;width:9px;height:9px;pointer-events:none;
+  border-color:var(--plate-edge);border-style:solid;
+}
+.ticks::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.ticks::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+
+/* ══════════════════════════════════════════════════════════════════════
+   CAPTURE COLUMN — a measuring chute: diffuse at the top, one stream at the foot
+   ══════════════════════════════════════════════════════════════════════ */
+#rail{
+  position:fixed;top:0;left:0;width:var(--gutter);height:100vh;
+  z-index:2;pointer-events:none;opacity:0;transition:opacity .5s ease;
+  color:var(--graphite);
+}
+#rail.live{opacity:1}
+#rail.over-dark{color:var(--silk)}
+#rail .ruler{                              /* the instrument scale */
+  position:absolute;left:50%;top:0;bottom:0;width:8px;
+  transform:translateX(-4px);
+  background:repeating-linear-gradient(to bottom,currentColor 0 1px,transparent 1px 16px);
+  opacity:.18;
+}
+#rail .spine{                              /* the stream it all converges into */
+  position:absolute;left:50%;top:0;bottom:0;width:1px;
+  transform:translateX(-.5px) scaleX(calc(1 + var(--p) * 2.4));
+  background:linear-gradient(to bottom,transparent 0%,currentColor 12%,currentColor 100%);
+  opacity:calc(.2 + var(--p) * .3);
+}
+#rail .flow{                               /* the gathered stream builds from the foot up */
+  position:absolute;left:50%;bottom:0;width:3px;
+  height:calc(var(--p) * 100%);
+  transform:translateX(-1.5px);
+  background:linear-gradient(to top,var(--signal),transparent);
+  opacity:.85;
+}
+/* a chip is two elements: the outer holds its place in the chute and collapses
+   toward the stream as the page gathers; the inner one actually falls, flutters
+   and tumbles. Everything the browser animates is a transform. */
+#rail .chip{
+  position:absolute;left:50%;top:0;
+  transform:translateX(calc(var(--x) * (1 - var(--p)) * var(--spread)));
+  opacity:var(--op);
+  filter:blur(var(--blur));
+}
+#rail .chip b{
+  display:block;
+  width:var(--len);height:var(--thk);
+  margin-left:calc(var(--len) / -2);
+  background:currentColor;
+  /* a split wood sliver, not a rectangle: tapered ends, chipped edges */
+  clip-path:polygon(0% 46%,14% 6%,46% 0%,74% 14%,100% 40%,92% 82%,58% 100%,26% 88%);
+  animation:drift var(--dur) linear var(--delay) infinite;
+  will-change:transform;
+}
+#rail .chip.hot b{background:var(--signal)}
+#rail .chip.fine b{                       /* sawdust: smaller, squarer, quicker */
+  clip-path:polygon(0% 30%,40% 0%,100% 34%,84% 100%,22% 92%);
+}
+@keyframes drift{
+  0%   {transform:translate3d(0,-14vh,0)                       rotate(0deg)}
+  25%  {transform:translate3d(var(--sway),18vh,0)              rotate(calc(var(--spin) * .25))}
+  50%  {transform:translate3d(calc(var(--sway) * .15),50vh,0)  rotate(calc(var(--spin) * .5))}
+  75%  {transform:translate3d(calc(var(--sway) * -1),82vh,0)   rotate(calc(var(--spin) * .75))}
+  100% {transform:translate3d(0,114vh,0)                       rotate(var(--spin))}
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   NAV
+   ══════════════════════════════════════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:stretch;height:62px;
+  border-bottom:1px solid transparent;
+  transition:background .3s ease,border-color .3s ease;
+}
+#nav.set{
+  background:color-mix(in srgb,var(--plate) 94%,transparent);
+  backdrop-filter:blur(10px);border-bottom-color:var(--plate-edge);
+}
+.nav-mark{
+  display:flex;align-items:center;gap:10px;
+  padding:0 20px 0 calc(var(--gutter) + 28px);
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112,'wght' 800;
+  font-size:1.18rem;letter-spacing:-.02em;text-transform:lowercase;
+  text-decoration:none;color:var(--silk);transition:color .3s ease;
+}
+#nav.set .nav-mark{color:var(--graphite)}
+.nav-mark i{font-style:normal;color:var(--machine-l)}
+#nav.set .nav-mark i{color:var(--machine)}
+.nav-mark .mark{height:23px;width:auto;display:block}
+.nav-mark .mark-dark{display:none}
+#nav.set .nav-mark .mark-light{display:none}
+#nav.set .nav-mark .mark-dark{display:block}
+
+.nav-links{margin-left:auto;display:flex;align-items:stretch}
+.nav-links a{
+  display:flex;align-items:center;padding:0 15px;text-decoration:none;
+  color:var(--silk-2);transition:color .2s ease,background .2s ease;
+}
+#nav.set .nav-links a{color:var(--graphite-2)}
+.nav-links a:hover{color:var(--signal)}
+#nav.set .nav-links a:hover{color:var(--graphite);background:var(--plate-sunk)}
+
+/* language plate */
+.lang{display:flex;align-items:center;margin-left:14px;align-self:center;
+  border:1px solid rgba(242,246,239,.4);transition:border-color .3s ease}
+#nav.set .lang{border-color:var(--plate-edge)}
+.lang button,.lang a{
+  display:flex;align-items:center;
+  font-family:'Martian Mono',monospace;font-weight:600;font-size:.58rem;
+  letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  background:none;border:0;cursor:pointer;padding:7px 9px;
+  color:var(--silk-2);border-right:1px solid rgba(242,246,239,.28);
+  transition:background .2s,color .2s;
+}
+.lang button:last-child,.lang a:last-child{border-right:0}
+#nav.set .lang button,#nav.set .lang a{color:var(--graphite-2);border-right-color:var(--plate-edge)}
+.lang button:hover,.lang a:hover{color:var(--silk)}
+#nav.set .lang button:hover,#nav.set .lang a:hover{color:var(--graphite)}
+.lang [aria-current="true"],.lang [aria-current="page"]{background:var(--signal);color:var(--graphite)}
+#nav.set .lang [aria-current="true"],#nav.set .lang [aria-current="page"]{background:var(--signal);color:var(--graphite)}
+
+.nav-cta{
+  display:flex;align-items:center;padding:0 20px;margin:9px 36px 9px 12px;
+  background:var(--signal);color:var(--graphite);text-decoration:none;
+  box-shadow:3px 3px 0 rgba(16,21,15,.85);
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.nav-cta:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 rgba(16,21,15,.85)}
+.nav-cta:active{transform:translate(3px,3px);box-shadow:0 0 0 rgba(16,21,15,.85)}
+
+.burger{display:none;width:50px;background:none;border:0;cursor:pointer;
+  flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger span{display:block;width:21px;height:2px;background:var(--silk);transition:.25s}
+#nav.set .burger span{background:var(--graphite)}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ══════════════════════════════════════════════════════════════════════
+   HERO
+   ══════════════════════════════════════════════════════════════════════ */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding-top:78px;                       /* keeps content clear of the fixed nav */
+  overflow:hidden;background:var(--machine-d);
+}
+.hero-media{position:absolute;inset:0;z-index:0}
+.hero-media video,.hero-media img{
+  width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  filter:saturate(1.14) contrast(1.07);
+}
+.hero-media .portrait{display:none}
+.hero-scrim{
+  position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(to top,rgba(7,15,9,.97) 0%,rgba(7,15,9,.88) 22%,rgba(7,15,9,.62) 46%,rgba(7,15,9,.34) 70%,rgba(7,15,9,.6) 100%),
+    linear-gradient(to right,rgba(7,15,9,.8) 0%,rgba(7,15,9,.4) 48%,rgba(7,15,9,.05) 82%);
+}
+.hero-inner{position:relative;z-index:2;width:100%}
+.hero-eyebrow{
+  display:flex;flex-wrap:wrap;
+  width:fit-content;max-width:100%;      /* rules hug the labels, not the column */
+  border-top:var(--rule-dark);border-bottom:var(--rule-dark);margin-bottom:32px;
+}
+.hero-eyebrow span{color:var(--silk-2);padding:9px 18px;border-right:var(--rule-dark)}
+.hero-eyebrow span:first-child{padding-left:0;color:var(--signal)}
+.hero-eyebrow span:last-child{border-right:0}
+
+.hero h1{color:var(--silk);font-size:clamp(1.7rem,5.15vw,4.45rem)}
+.hero h1 span{display:block}
+.hero-rule{width:clamp(110px,18vw,230px);height:5px;background:var(--signal);margin-top:26px}
+.hero-sub{margin-top:24px;max-width:48ch;color:var(--silk-2);font-size:1.03rem;line-height:1.6}
+.hero-acts{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px;margin-bottom:48px}
+
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:16px 25px;text-decoration:none;border:0;cursor:pointer;
+  font-family:'Martian Mono',monospace;font-weight:600;
+  font-size:.69rem;letter-spacing:.14em;text-transform:uppercase;
+  transition:transform .12s ease,box-shadow .12s ease,background .2s ease,color .2s ease;
+}
+.btn-signal{background:var(--signal);color:var(--graphite);box-shadow:5px 5px 0 rgba(6,13,8,.9)}
+.btn-signal:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 rgba(6,13,8,.9)}
+.btn-signal:active{transform:translate(5px,5px);box-shadow:0 0 0 rgba(6,13,8,.9)}
+.btn-ghost{background:transparent;color:var(--silk);box-shadow:inset 0 0 0 1px rgba(242,246,239,.45)}
+.btn-ghost:hover{background:rgba(242,246,239,.12);box-shadow:inset 0 0 0 1px rgba(242,246,239,.85)}
+
+.roster{
+  position:relative;z-index:2;border-top:var(--rule-dark);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding-left:var(--bleed-pad);
+}
+.roster div{padding:16px 20px 20px 0;border-right:var(--rule-dark);color:var(--silk-2)}
+.roster div:last-child{border-right:0}
+.roster div+div{padding-left:20px}
+.roster b{display:block;color:var(--silk);font-weight:inherit;margin-top:5px;letter-spacing:.06em}
+
+/* ══════════════════════════════════════════════════════════════════════
+   01 — FLUX
+   ══════════════════════════════════════════════════════════════════════ */
+.flux{background:var(--machine);color:var(--silk)}
+.flux .sec-head h2{color:var(--silk)}
+
+.stage{
+  display:grid;grid-template-columns:78px minmax(0,1.1fr) minmax(0,1fr);
+  gap:0 34px;align-items:start;padding:32px 0;border-top:var(--rule-dark);
+}
+.stage.no-shot{grid-template-columns:78px minmax(0,1fr)}
+.stage-body{max-width:46ch}
+.stage:last-of-type{border-bottom:var(--rule-dark)}
+.stage-idx{
+  font-family:'Martian Mono',monospace;font-weight:700;font-size:1.45rem;
+  line-height:1.1;color:#74C98D;font-variant-numeric:tabular-nums;
+}
+.stage h3{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112,'wght' 700;
+  text-transform:uppercase;font-size:clamp(1.1rem,2vw,1.52rem);line-height:1.12;
+}
+.stage-machine{margin-top:12px;color:#FFA070;display:flex;align-items:baseline;gap:9px}
+.stage-machine::before{content:'';flex:0 0 14px;height:1px;background:var(--signal);transform:translateY(-4px)}
+.stage p{color:var(--silk-2);font-size:1rem;margin-top:16px}
+
+/* ── stage photo panel ── */
+.shots{position:relative;box-shadow:inset 0 0 0 1px rgba(242,246,239,.24)}
+.shots-single img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--machine-d)}
+.shots-track{
+  display:flex;align-items:flex-start;
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.shots-track::-webkit-scrollbar{display:none}
+.shots-track img{
+  flex:0 0 100%;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
+  scroll-snap-align:start;background:var(--machine-d);
+}
+.shots-nav{
+  position:absolute;left:0;bottom:0;display:flex;
+  background:rgba(7,15,9,.82);backdrop-filter:blur(4px);
+}
+.shots-nav button{
+  font-family:'Martian Mono',monospace;font-weight:600;font-size:.58rem;
+  letter-spacing:.1em;background:none;border:0;cursor:pointer;
+  padding:9px 12px;color:var(--silk-2);
+  border-right:1px solid rgba(242,246,239,.2);
+  transition:background .2s,color .2s;
+}
+.shots-nav button:last-child{border-right:0}
+.shots-nav button:hover{color:var(--silk)}
+.shots-nav button[aria-current="true"]{background:var(--signal);color:var(--graphite)}
+.shots-count{
+  position:absolute;right:0;top:0;
+  background:rgba(7,15,9,.82);color:var(--silk-2);padding:8px 12px;
+}
+
+.terminus{margin-top:54px;padding:38px 0 104px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.terminus div{padding-top:20px;position:relative}
+.terminus div::before{content:'';position:absolute;top:0;left:0;width:34px;height:3px;background:var(--signal)}
+.terminus .label{color:var(--silk-2)}
+.terminus strong{
+  display:block;margin-top:10px;
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 114,'wght' 700;
+  text-transform:uppercase;font-size:clamp(1.05rem,1.9vw,1.42rem);line-height:1.12;color:var(--silk);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   02 — TWO ENDS
+   ══════════════════════════════════════════════════════════════════════ */
+.ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding-bottom:104px}
+.end{
+  background:var(--plate-sunk);border:var(--rule);padding:32px 30px 30px;
+  display:flex;flex-direction:column;transition:background .25s ease,transform .25s ease;
+}
+.end:hover{background:#c8d0c7;transform:translateY(-3px)}
+.end .label{color:var(--graphite-3)}
+.end h3{
+  margin-top:16px;
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 115,'wght' 800;
+  text-transform:uppercase;font-size:clamp(1.25rem,2.4vw,1.85rem);line-height:1.06;
+}
+.end p{margin-top:16px;color:var(--graphite-2);font-size:1rem;flex:1}
+.end-link{
+  margin-top:26px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;
+  text-decoration:none;color:var(--graphite);
+  border-bottom:2px solid var(--signal);padding-bottom:5px;transition:gap .2s ease;
+}
+.end-link:hover{gap:18px}
+
+.band{position:relative;height:clamp(250px,40vw,540px);overflow:hidden;border-top:var(--rule);border-bottom:var(--rule);background:var(--machine-d)}
+.band img,.band video{width:100%;height:100%;object-fit:cover}
+.band figcaption{
+  position:absolute;left:0;bottom:0;background:var(--graphite);color:var(--silk);
+  padding:11px 20px 12px var(--bleed-pad);
+}
+.band figcaption i{font-style:normal;color:var(--signal)}
+
+/* ══════════════════════════════════════════════════════════════════════
+   03 — SERVICII
+   ══════════════════════════════════════════════════════════════════════ */
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:104px}
+.svc{padding:32px 32px 34px;border-top:var(--rule);border-right:var(--rule);transition:background .25s ease}
+.svc:nth-child(2n){border-right:0}
+.svc:nth-last-child(-n+2){border-bottom:var(--rule)}
+.svc:hover{background:var(--plate-sunk)}
+.svc-idx{font-family:'Martian Mono',monospace;font-weight:700;font-size:.7rem;letter-spacing:.14em;color:var(--signal)}
+.svc h3{
+  margin-top:20px;
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112,'wght' 700;
+  text-transform:uppercase;font-size:clamp(1rem,1.8vw,1.32rem);line-height:1.14;
+}
+.svc p{margin-top:14px;color:var(--graphite-2);font-size:.98rem}
+
+/* ══════════════════════════════════════════════════════════════════════
+   04 — UTILAJE
+   ══════════════════════════════════════════════════════════════════════ */
+.fleet{background:var(--graphite);color:var(--silk)}
+.fleet .sec-head h2{color:var(--silk)}
+.fleet .sec-head .label{color:var(--graphite-3)}
+.fleet .sec-head .label::after{background:rgba(242,246,239,.18)}
+
+.claim{
+  margin:8px 0 50px;padding:22px 26px;max-width:62ch;position:relative;
+  box-shadow:inset 0 0 0 1px rgba(242,246,239,.2);
+}
+.claim::before,.claim::after{
+  content:'';position:absolute;width:14px;height:14px;border:2px solid var(--signal);
+}
+.claim::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.claim::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.claim strong{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 108,'wght' 600;
+  text-transform:uppercase;font-size:clamp(.92rem,1.6vw,1.16rem);line-height:1.26;color:var(--silk);
+}
+
+.fleet-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:0 44px;padding-bottom:38px}
+.units{border-top:1px solid rgba(242,246,239,.18)}
+.unit{display:grid;grid-template-columns:42px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid rgba(242,246,239,.18)}
+.unit .num{color:var(--signal);font-size:.66rem;letter-spacing:.1em;padding-top:4px}
+.unit h3{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 110,'wght' 650;
+  text-transform:uppercase;font-size:.98rem;letter-spacing:.01em;line-height:1.2;
+}
+.unit p{color:var(--graphite-3);font-size:.92rem;margin-top:5px}
+.unit-more{border-bottom:0;opacity:.62}
+.unit-more .num{color:var(--graphite-3)}
+.fleet-shot{align-self:start;border:1px solid rgba(242,246,239,.18);position:sticky;top:92px}
+.fleet-shot img{width:100%;height:auto;object-fit:cover;aspect-ratio:1800/832}
+.fleet-shot figcaption{border-top:1px solid rgba(242,246,239,.18);padding:12px 16px;color:var(--graphite-3)}
+.fleet-shot figcaption i{font-style:normal;color:var(--signal)}
+
+.spec{margin-top:30px;padding-bottom:104px}
+.spec>.label{color:var(--graphite-3);margin-bottom:8px;display:block}
+.spec-rows{border-top:1px solid rgba(242,246,239,.18)}
+.spec-row{display:flex;align-items:baseline;gap:18px;padding:15px 0;border-bottom:1px solid rgba(242,246,239,.18)}
+.spec-row .label{color:var(--graphite-3);flex:0 0 auto}
+.spec-row .dots{flex:1;height:1px;background:repeating-linear-gradient(to right,rgba(242,246,239,.3) 0 2px,transparent 2px 6px)}
+.spec-val{
+  font-family:'Martian Mono',monospace;font-weight:700;font-size:.72rem;
+  letter-spacing:.08em;color:var(--silk);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   05 — DE CE
+   ══════════════════════════════════════════════════════════════════════ */
+.why{padding-bottom:104px}
+
+/* ── 06 — FAQ ── */
+.faq{background:var(--plate-sunk)}
+.faq-list{border-top:var(--rule);padding-bottom:104px}
+.faq-item{border-bottom:var(--rule)}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 110,'wght' 650;
+  text-transform:uppercase;font-size:clamp(.95rem,1.7vw,1.12rem);line-height:1.24;
+  letter-spacing:.008em;transition:color .2s ease;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--machine)}
+.faq-item summary::after{
+  content:'';position:absolute;right:6px;top:50%;
+  width:13px;height:13px;margin-top:-6px;
+  border-right:2px solid var(--signal);border-bottom:2px solid var(--signal);
+  transform:rotate(45deg) translate(-3px,-3px);
+  transition:transform .25s ease;
+}
+.faq-item[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.faq-item p{padding:0 44px 26px 0;max-width:72ch;color:var(--graphite-2);font-size:1rem}
+.why-lead{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 104,'wght' 450;
+  font-size:clamp(1.12rem,2.25vw,1.62rem);line-height:1.34;max-width:38ch;
+}
+.why-lead b{font-variation-settings:'wdth' 104,'wght' 800}
+.why-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:46px}
+.why-item{padding:26px 30px 28px 0;border-top:var(--rule)}
+.why-item:nth-child(2n){padding-left:30px;border-left:var(--rule)}
+.why-item h3{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 110,'wght' 700;
+  text-transform:uppercase;font-size:.98rem;letter-spacing:.015em;
+}
+.why-item h3::before{content:'';display:inline-block;width:9px;height:9px;background:var(--signal);margin-right:11px;vertical-align:1px}
+.why-item p{margin-top:11px;color:var(--graphite-2);font-size:.96rem}
+
+/* ══════════════════════════════════════════════════════════════════════
+   06 — CONTACT
+   ══════════════════════════════════════════════════════════════════════ */
+.contact{background:var(--machine-d);color:var(--silk)}
+.contact .sec-head h2{color:var(--silk)}
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cline{padding:26px 26px 28px 0;border-top:var(--rule-dark)}
+.cline+.cline{padding-left:26px;border-left:var(--rule-dark)}
+.cline .label{color:var(--silk-2)}
+.cline span,.cline a{
+  display:block;margin-top:12px;text-decoration:none;
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112,'wght' 700;
+  text-transform:uppercase;font-size:clamp(.98rem,1.75vw,1.3rem);line-height:1.14;
+  color:var(--silk);word-break:break-word;
+  transition:color .2s ease;
+}
+.cline a{border-bottom:2px solid var(--signal);padding-bottom:4px}
+.cline a:hover{color:var(--signal)}
+.cform{margin-top:42px;padding-bottom:104px;position:relative}
+.cform-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field{display:block}
+.field-wide{grid-column:1/-1}
+.field .label{display:block;color:var(--silk-2);margin-bottom:9px}
+.field input,.field textarea{
+  width:100%;background:rgba(242,246,239,.06);
+  border:1px solid rgba(242,246,239,.3);border-radius:0;
+  padding:13px 14px;color:var(--silk);
+  font-family:'Archivo',sans-serif;font-size:1rem;line-height:1.5;
+  transition:border-color .2s ease,background .2s ease;
+}
+.field input:focus,.field textarea:focus{
+  outline:0;border-color:var(--signal);background:rgba(242,246,239,.1);
+}
+.field input:user-invalid,.field textarea:user-invalid{border-color:var(--signal)}
+.field textarea{resize:vertical;min-height:118px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.cform-foot{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:26px}
+.cform-status{color:var(--silk-2);font-size:.95rem;max-width:44ch}
+.cform-status.ok{color:var(--machine-l)}
+.cform-status.err{color:var(--signal)}
+.btn:disabled{opacity:.5;cursor:progress;transform:none;box-shadow:5px 5px 0 rgba(6,13,8,.9)}
+
+/* ── consent tick (Law 195/2024) — a native checkbox drawn as a plate cell ── */
+.consent{display:flex;align-items:flex-start;gap:14px;margin-top:24px;max-width:72ch;cursor:pointer}
+.consent input{
+  appearance:none;-webkit-appearance:none;flex:0 0 auto;
+  width:22px;height:22px;margin-top:1px;border-radius:0;cursor:pointer;
+  background:rgba(242,246,239,.06);border:1px solid rgba(242,246,239,.3);
+  display:grid;place-content:center;
+  transition:border-color .2s ease,background .2s ease;
+}
+.consent input::before{
+  content:'';width:12px;height:12px;background:var(--graphite);
+  clip-path:polygon(14% 52%,0 66%,38% 100%,100% 22%,86% 8%,38% 72%);
+  transform:scale(0);transition:transform .12s ease;
+}
+.consent input:checked{background:var(--signal);border-color:var(--signal)}
+.consent input:checked::before{transform:scale(1)}
+.consent input:hover{border-color:rgba(242,246,239,.7)}
+.consent input:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.consent input:user-invalid{border-color:var(--signal)}
+.consent-text{color:var(--silk-2);font-size:.9rem;line-height:1.55}
+.consent-text a{color:var(--silk);text-decoration:none;border-bottom:1px solid var(--signal)}
+.consent-text a:hover{color:var(--signal)}
+
+/* ── cookie notice — a rounded plate card, bottom centre, informational only ── */
+.cnotice{
+  position:fixed;z-index:2147483600;left:50%;bottom:18px;
+  width:min(600px,calc(100vw - 24px));transform:translateX(-50%);
+  display:grid;grid-template-columns:auto 1fr;gap:16px 18px;align-items:start;
+  padding:18px 20px 18px 18px;
+  background:var(--plate);color:var(--graphite);
+  border:1px solid var(--plate-edge);border-radius:16px;
+  box-shadow:0 18px 44px rgba(10,56,34,.22),0 2px 0 rgba(10,56,34,.06);
+  font-size:.92rem;line-height:1.5;
+}
+.cnotice[hidden]{display:none}
+.cnotice-mark{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:radial-gradient(120% 120% at 30% 20%,var(--machine-l) 0%,var(--machine) 55%,var(--machine-d) 100%);
+  box-shadow:inset 0 0 0 1px rgba(242,246,239,.18);
+}
+.cnotice-mark img{height:26px;width:auto}
+.cnotice-body .label{color:var(--machine);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.cnotice-body .label::after{content:'';flex:1;height:1px;background:var(--plate-edge)}
+.cnotice-body p{color:var(--graphite-2)}
+.cnotice-body p a{color:var(--graphite);text-decoration:none;border-bottom:1px solid var(--machine-l)}
+.cnotice-body p a:hover{color:var(--machine)}
+.cnotice-acts{grid-column:1/-1;display:flex;justify-content:flex-end}
+.cnotice .btn{border-radius:10px;padding:13px 22px;box-shadow:none;background:var(--machine);color:var(--silk)}
+.cnotice .btn:hover{background:var(--machine-d);transform:none}
+.cnotice .btn:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+@media (min-width:640px){
+  .cnotice{grid-template-columns:auto 1fr auto;align-items:center}
+  .cnotice-acts{grid-column:auto}
+}
+@media (max-width:560px){
+  .cnotice{bottom:10px;padding:14px 14px 14px 14px;gap:12px 14px;font-size:.86rem}
+  .cnotice-mark{width:38px;height:38px;border-radius:10px}
+  .cnotice-mark img{height:21px}
+  .cnotice-acts{justify-content:flex-start;padding-right:64px} /* leaves the chat launcher its corner */
+}
+@media (prefers-reduced-motion:no-preference){
+  .cnotice{animation:cnotice-in .45s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes cnotice-in{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════════════════════════════════ */
+footer{background:var(--graphite);color:#8A9489;padding:32px 0}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.foot-mark{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112,'wght' 800;
+  font-size:1.05rem;color:var(--silk);text-transform:lowercase;letter-spacing:-.02em;
+}
+.foot-mark{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.foot-mark .mark{height:21px;width:auto;display:block}
+.foot-mark i{font-style:normal;color:var(--machine-l)}
+.foot nav{display:flex;flex-wrap:wrap;gap:20px;margin-left:auto}
+.foot nav a{text-decoration:none;color:#8A9489;transition:color .2s}
+.foot nav a:hover{color:var(--signal)}
+
+/* ── reveal ───────────────────────────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ══════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════════════════ */
+@media (max-width:1180px){
+  .nav-links a{padding:0 11px;font-size:.58rem}
+}
+@media (max-width:1080px){
+  .fleet-grid{grid-template-columns:1fr;gap:34px}
+  .fleet-shot{position:static}
+  .roster{grid-template-columns:repeat(2,1fr)}
+  .roster div:nth-child(2){border-right:0}
+  .roster div:nth-child(-n+2){border-bottom:var(--rule-dark)}
+  .roster div:nth-child(3){padding-left:0}
+  .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cline:nth-child(2n+1){padding-left:0;border-left:0}
+}
+@media (max-width:860px){
+  :root{--gutter:30px;--bleed-pad:calc(max(0px, 50% - 680px) + var(--gutter) + 18px)}
+  body{font-size:16px}
+  .wrap{padding-left:calc(var(--gutter) + 18px);padding-right:20px}
+  .nav-mark{padding-left:calc(var(--gutter) + 18px);font-size:1.08rem}
+
+  .nav-links{
+    position:fixed;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:var(--plate);border-bottom:var(--rule);
+    overflow:hidden;
+    clip-path:inset(0 0 100% 0);
+    visibility:hidden;
+    transition:clip-path .3s ease,visibility 0s linear .3s;
+  }
+  .nav-links.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .3s ease,visibility 0s}
+  .nav-links a{padding:15px calc(var(--gutter) + 18px);border-bottom:var(--rule);color:var(--graphite-2)}
+  .nav-cta{display:none}
+  .lang{margin-left:auto}
+  .burger{display:flex;margin-left:6px;margin-right:6px}
+
+  .hero-media .landscape{display:none}
+  .hero-media .portrait{display:block}
+  .hero-scrim{
+    background:
+      linear-gradient(to top,rgba(7,15,9,.97) 0%,rgba(7,15,9,.93) 30%,rgba(7,15,9,.8) 55%,rgba(7,15,9,.55) 76%,rgba(7,15,9,.7) 100%),
+      linear-gradient(to right,rgba(7,15,9,.55) 0%,rgba(7,15,9,.3) 60%,rgba(7,15,9,.1) 100%);
+  }
+  .hero-eyebrow span{padding:8px 12px}
+  .hero-eyebrow span:first-child{padding-left:0}
+  .hero-acts{margin-bottom:40px}
+
+  .sec-head{padding:72px 0 34px}
+  .stage,.stage.no-shot{grid-template-columns:48px 1fr;gap:0 16px;padding:26px 0}
+  .stage-body{grid-column:2;max-width:none}
+  .shots{grid-column:1/-1;margin-top:22px}
+  .stage-idx{font-size:1.1rem}
+  .terminus{grid-template-columns:1fr;gap:24px;padding:30px 0 72px}
+  .ends,.services,.why-grid,.contact-grid{grid-template-columns:1fr}
+  .ends{gap:18px;padding-bottom:72px}
+  .services{padding-bottom:72px}
+  .svc{border-right:0;padding:28px 0 30px}
+  .svc:nth-last-child(-n+2){border-bottom:0}
+  .svc:last-child{border-bottom:var(--rule)}
+  .why-grid{margin-top:32px}
+  .why-item,.why-item:nth-child(2n){padding:22px 0 24px;border-left:0}
+  .why{padding-bottom:72px}
+  .faq-list{padding-bottom:72px}
+  .faq-item summary{padding-right:38px}
+  .faq-item p{padding-right:0}
+  .spec{padding-bottom:72px}
+  .cline,.cline+.cline{padding:22px 0 24px;border-left:0}
+  .cform{margin-top:30px;padding-bottom:72px}
+  .cform-grid{grid-template-columns:1fr;gap:18px}
+  .spec-row{flex-wrap:wrap;gap:6px}
+  .spec-row .dots{display:none}
+  .spec-row .label{flex:1 1 100%}
+  .spec-val{font-size:.8rem}
+  .shots-nav button{padding:12px 15px}
+  .lang button,.lang a{padding:11px 11px}
+  .foot nav{margin-left:0;width:100%}
+}
+@media (max-width:560px){
+  .hero-eyebrow span:nth-child(3){display:none}
+  .hero-eyebrow{font-size:.56rem}
+  .btn{padding:15px 19px;font-size:.65rem}
+  .roster{grid-template-columns:1fr}
+  .roster div{border-right:0;border-bottom:var(--rule-dark);padding:12px 0 13px}
+  .roster div+div{padding-left:0}
+  .roster div:last-child{border-bottom:0}
+}
+
+/* ── motion off ───────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+  #rail .chip{display:none}
+}
+</style>
 </head>
-<body class="bg-green">
 
-    <!-- Main Logo -->
-    <div class="logo">
-        <div class="flame">
-            <img src="flame.png" alt="Enverde">
-        </div>
-        <div class="text">
-            <span class="text-first-e" data-text="e">e</span>
-            <span class="text-nv">
-                <span class="letter-n text-en" data-text="n">n</span><span class="letter-v text-verde" data-text="v">v</span>
-            </span>
-            <span class="text-verde-second-e-wrapper"><span class="leaf-above"></span><span class="text-verde" data-text="e">e</span></span><span class="text-verde" data-text="rd">rd</span><span class="text-verde-last-e" data-text="e">e</span>
-        </div>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Salt la conținut</a>
+
+<div id="rail" aria-hidden="true">
+  <div class="ruler"></div><div class="spine"></div><div class="flow"></div>
+</div>
+
+<nav id="nav" data-i18n-aria="nav.aria" aria-label="Navigare principală">
+  <a href="#hero" class="nav-mark">
+    <img class="mark mark-light" src="/icons/mark-light.png" alt="" width="41" height="64">
+    <img class="mark mark-dark"  src="/icons/mark-dark.png"  alt="" width="41" height="64">
+    <span>en<i>verde</i></span>
+  </a>
+  <div class="nav-links label" id="navLinks">
+    <a href="#flux"     data-i18n="nav.flux">Fluxul</a>
+    <a href="#servicii" data-i18n="nav.servicii">Servicii</a>
+    <a href="#utilaje"  data-i18n="nav.utilaje">Utilaje</a>
+    <a href="#dece"     data-i18n="nav.dece">De ce noi</a>
+    <a href="#intrebari" data-i18n="nav.faq">Întrebări</a>
+    <a href="#contact"  data-i18n="nav.contact">Contact</a>
+  </div>
+  <div class="lang" id="lang" role="group" aria-label="Limbă / Язык / Language">
+    <button type="button" data-lang="ro" aria-current="true">RO</button>
+    <button type="button" data-lang="ru">RU</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+  <a href="#contact" class="nav-cta label" data-i18n="nav.cta">Cere o evaluare</a>
+  <button class="burger" id="burger" aria-label="Meniu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main id="main" tabindex="-1">
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<header class="hero" id="hero">
+  <div class="hero-media">
+    <video class="landscape" autoplay muted loop playsinline preload="metadata" poster="media/hero-poster.jpg" aria-hidden="true">
+      <source src="media/hero.mp4" type="video/mp4">
+    </video>
+    <video class="portrait" autoplay muted loop playsinline preload="metadata" poster="media/hero-poster-portrait-sm.jpg" aria-hidden="true">
+      <source src="media/hero-portrait.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-scrim"></div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-eyebrow label">
+      <span data-i18n="hero.eb1">Fișă tehnică</span>
+      <span data-i18n="hero.eb2">Biomasă &amp; defrișări</span>
+      <span data-i18n="hero.eb3">Republica Moldova</span>
     </div>
 
-    <!-- Controls -->
-    <div class="controls">
-        <!-- Style Toggle -->
-        <span class="control-label">Style:</span>
-        <button class="btn" onclick="setStyle('pattern')">Moldovan Pattern</button>
-        <button class="btn active" onclick="setStyle('simple')">Simple Clean</button>
+    <h1 class="stamp">
+      <span data-i18n="hero.h1a">Livada bătrână pleacă.</span>
+      <span data-i18n="hero.h1b">Terenul rămâne.</span>
+    </h1>
+    <div class="hero-rule"></div>
 
-        <!-- Background Toggle -->
-        <span class="control-label" style="margin-left: 20px;">Background:</span>
-        <div class="bg-controls">
-            <div class="bg-btn bg-white" onclick="setBackground('white')" title="White"></div>
-            <div class="bg-btn bg-light" onclick="setBackground('light')" title="Light Gray"></div>
-            <div class="bg-btn bg-cream" onclick="setBackground('cream')" title="Cream"></div>
-            <div class="bg-btn bg-green active" onclick="setBackground('green')" title="Green"></div>
-            <div class="bg-btn bg-dark" onclick="setBackground('dark')" title="Dark"></div>
-            <div class="bg-btn bg-gradient" onclick="setBackground('gradient')" title="Gradient"></div>
+    <p class="hero-sub" data-i18n="hero.sub">
+      Enverde defrișează livezi bătrâne și terenuri năpădite în toată Republica Moldova, cu utilaj
+      propriu. Scoatem pomii cu rădăcină, tocăm lemnul pe loc și livrăm tocătura ca biomasă combustibilă.
+    </p>
+
+    <div class="hero-acts">
+      <a href="#contact" class="btn btn-signal" data-i18n="hero.cta1">Cere o evaluare</a>
+      <a href="#flux" class="btn btn-ghost" data-i18n="hero.cta2">Vezi fluxul de lucru</a>
+    </div>
+  </div>
+
+  <div class="roster label">
+    <div><span data-i18n="roster.l1">Scoatere</span><b data-i18n="roster.v1">Excavator 18 t cu graifer</b></div>
+    <div><span data-i18n="roster.l2">Colectare</span><b data-i18n="roster.v2">Forwarder Valmet · Komatsu</b></div>
+    <div><span data-i18n="roster.l3">Tocare lemn</span><b data-i18n="roster.v3">Tocător MUS-MAX</b></div>
+    <div><span data-i18n="roster.l4">Tocare rădăcini</span><b data-i18n="roster.v4">ARJES Impaktor 250</b></div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════ 01 — FLUX ═══════════════════════════ -->
+<section class="flux on-machine" id="flux">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="label"><span data-i18n="flux.label">01 — Fluxul de lucru</span></div>
+      <h2 class="stamp" data-i18n="flux.h2">De la livadă la tocătură</h2>
+      <p data-i18n="flux.intro">Un singur operator pe tot lanțul. Nu subcontractăm etape și nu lăsăm
+         material în urmă, pentru că materialul scos de pe parcela dumneavoastră este materia noastră primă.</p>
+    </div>
+
+    <div class="stage rv no-shot">
+      <div class="stage-idx">01</div>
+      <div class="stage-body">
+        <h3 data-i18n="st1.t">Evaluare și contract</h3>
+        <div class="stage-machine label"><span data-i18n="st1.m">Deplasare la obiect</span></div>
+        <p data-i18n="st1.p">Ne deplasăm la fața locului, evaluăm suprafața și volumul de masă lemnoasă,
+         stabilim termenele de execuție și semnăm contractul.</p>
+      </div>
+    </div>
+
+    <div class="stage rv">
+      <div class="stage-idx">02</div>
+      <div class="stage-body">
+        <h3 data-i18n="st2.t">Scoatere din rădăcină</h3>
+        <div class="stage-machine label"><span data-i18n="st2.m">Excavator 18 t cu graifer pentru biomasă</span></div>
+        <p data-i18n="st2.p">Excavatorul cu graifer scoate pomii cu rădăcină cu tot. Parcela rămâne fără
+         cioate și poate intra în lucrări agricole în același sezon.</p>
+      </div>
+      <figure class="shots shots-single">
+        <img src="media/step2-1-960.jpg" srcset="/media/step2-1-640.jpg 640w, /media/step2-1-960.jpg 960w, /media/step2-1-1200.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 68px), (max-width: 1360px) calc(48vw - 136px), 512px" alt="Excavator Doosan cu graifer roșu pentru biomasă, pregătit de lucru" loading="lazy" width="1200" height="900" data-i18n-alt="st2.a1">
+      </figure>
+    </div>
+
+    <div class="stage rv">
+      <div class="stage-idx">03</div>
+      <div class="stage-body">
+        <h3 data-i18n="st3.t">Colectare și depozitare</h3>
+        <div class="stage-machine label"><span data-i18n="st3.m">Forwarder Valmet · Komatsu</span></div>
+        <p data-i18n="st3.p">Forwarderul adună pomii și rădăcinile de pe toată suprafața, îi evacuează
+         de pe parcelă și îi depozitează compact, la drumul de acces.</p>
+      </div>
+      <figure class="shots" data-shots>
+        <div class="shots-track" tabindex="0" role="group" data-i18n-aria="shots.aria" aria-label="Fotografii de pe etapă">
+          <img src="media/step3-1-960.jpg" srcset="/media/step3-1-640.jpg 640w, /media/step3-1-960.jpg 960w, /media/step3-1-1200.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 68px), (max-width: 1360px) calc(48vw - 136px), 512px" alt="Forwarder forestier încărcat cu pomi scoși din rădăcină, pe o parcelă defrișată" loading="lazy" width="1200" height="900" data-i18n-alt="st3.a1">
+          <img src="media/step3-2-960.jpg" srcset="/media/step3-2-640.jpg 640w, /media/step3-2-960.jpg 960w, /media/step3-2-1200.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 68px), (max-width: 1360px) calc(48vw - 136px), 512px" alt="Brațul hidraulic al forwarderului ridicând material lemnos deasupra remorcii" loading="lazy" width="1200" height="900" data-i18n-alt="st3.a2">
+          <img src="media/step3-3-960.jpg" srcset="/media/step3-3-640.jpg 640w, /media/step3-3-960.jpg 960w, /media/step3-3-1200.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 68px), (max-width: 1360px) calc(48vw - 136px), 512px" alt="Forwarder forestier lângă un rând de pomi defrișați, pe teren uscat" loading="lazy" width="1200" height="900" data-i18n-alt="st3.a3">
         </div>
+        <div class="shots-count label"><span class="shots-now">01</span>/03</div>
+        <div class="shots-nav label" role="group" data-i18n-aria="shots.aria" aria-label="Fotografii de pe etapă">
+          <button type="button" aria-current="true">01</button>
+          <button type="button">02</button>
+          <button type="button">03</button>
+        </div>
+      </figure>
     </div>
 
-    <!-- Info -->
-    <div class="info">
-        <h2>🌿 enverde — Green Energy & Biomass</h2>
-        <p><strong>Clean typography</strong> — minimalist wordmark design</p>
-        <p><strong>Green flame</strong> — symbolizes clean energy and biomass</p>
-        <p style="margin-top: 15px; font-size: 13px; opacity: 0.7;">
-            💡 Toggle "Moldovan Pattern" style to add cultural texture
-        </p>
+    <div class="stage rv">
+      <div class="stage-idx">04</div>
+      <div class="stage-body">
+        <h3 data-i18n="st4.t">Tocarea biomasei</h3>
+        <div class="stage-machine label"><span data-i18n="st4.m">Tocător profesional MUS-MAX pe șasiu MAN</span></div>
+        <p data-i18n="st4.p">Tocătorul profesional MUS-MAX mărunțește masa lemnoasă pe loc și suflă
+         tocătura direct în remorcă. Materialul nu se manipulează de două ori.</p>
+      </div>
+      <figure class="shots" data-shots>
+        <div class="shots-track" tabindex="0" role="group" data-i18n-aria="shots.aria" aria-label="Fotografii de pe etapă">
+          <img src="media/step4-1-960.jpg" srcset="/media/step4-1-640.jpg 640w, /media/step4-1-960.jpg 960w, /media/step4-1-1200.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 68px), (max-width: 1360px) calc(48vw - 136px), 512px" alt="Cap tractor MAN TGS și forwarder forestier lângă o grămadă de material lemnos, pe câmp" loading="lazy" width="1200" height="900" data-i18n-alt="st4.a1">
+          <img src="media/step4-2-960.jpg" srcset="/media/step4-2-640.jpg 640w, /media/step4-2-960.jpg 960w, /media/step4-2-1200.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 68px), (max-width: 1360px) calc(48vw - 136px), 512px" alt="Cap tractor MAN cu tocătorul mobil pliat, pe o platformă acoperită cu tocătură" loading="lazy" width="1200" height="900" data-i18n-alt="st4.a2">
+          <img src="media/step4-3-960.jpg" srcset="/media/step4-3-640.jpg 640w, /media/step4-3-960.jpg 960w, /media/step4-3-1200.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 68px), (max-width: 1360px) calc(48vw - 136px), 512px" alt="Tocător mobil MUS-MAX Wood montat pe șasiu MAN, vedere laterală" loading="lazy" width="1200" height="900" data-i18n-alt="st4.a3">
+          <img src="media/step4-4-960.jpg" srcset="/media/step4-4-640.jpg 640w, /media/step4-4-960.jpg 960w, /media/step4-4-1200.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 68px), (max-width: 1360px) calc(48vw - 136px), 512px" alt="Masa de alimentare a tocătorului mobil, cu graiferul deasupra" loading="lazy" width="1200" height="900" data-i18n-alt="st4.a4">
+        </div>
+        <div class="shots-count label"><span class="shots-now">01</span>/04</div>
+        <div class="shots-nav label" role="group" data-i18n-aria="shots.aria" aria-label="Fotografii de pe etapă">
+          <button type="button" aria-current="true">01</button>
+          <button type="button">02</button>
+          <button type="button">03</button>
+          <button type="button">04</button>
+        </div>
+      </figure>
     </div>
 
-    <script>
-        // Style switcher
-        function setStyle(style) {
-            const body = document.body;
-            const buttons = document.querySelectorAll('.controls .btn');
+    <div class="stage rv">
+      <div class="stage-idx">05</div>
+      <div class="stage-body">
+        <h3 data-i18n="st5.t">Tocarea rădăcinilor</h3>
+        <div class="stage-machine label"><span data-i18n="st5.m">ARJES Impaktor 250, tocător cu doi arbori</span></div>
+        <p data-i18n="st5.p">Rădăcinile nu intră în tocătorul de lemn: vin cu pământ și cu pietre.
+         Le mărunțim separat, cu un tocător cu doi arbori ARJES, care lucrează la turație joasă
+         și cuplu mare și trece peste corpurile străine fără să se blocheze.</p>
+      </div>
+      <figure class="shots shots-single">
+        <img src="media/step5-1-960.jpg" srcset="/media/step5-1-640.jpg 640w, /media/step5-1-960.jpg 960w, /media/step5-1-1200.jpg 1200w" sizes="(max-width: 860px) calc(100vw - 68px), (max-width: 1360px) calc(48vw - 136px), 512px" alt="Tocător cu doi arbori ARJES Impaktor 250 pe șenile, alimentat cu rădăcini" loading="lazy" width="1200" height="900" data-i18n-alt="st5.a1">
+      </figure>
+    </div>
 
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+    <div class="terminus rv">
+      <div>
+        <div class="label" data-i18n="term.l1">La capătul parcelei</div>
+        <strong data-i18n="term.v1">Terenul intră înapoi în circuitul agricol</strong>
+      </div>
+      <div>
+        <div class="label" data-i18n="term.l2">La capătul remorcii</div>
+        <strong data-i18n="term.v2">Lemnul devine combustibil</strong>
+      </div>
+    </div>
+  </div>
+</section>
 
-            if (style === 'pattern') {
-                body.classList.add('pattern-mode');
-            } else {
-                body.classList.remove('pattern-mode');
-            }
-        }
+<!-- ═══════════════════════════ 02 — DOUĂ CAPETE ═══════════════════════════ -->
+<section id="capete">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="label"><span data-i18n="ends.label">02 — Două capete</span></div>
+      <h2 class="stamp" data-i18n="ends.h2">Același utilaj, două motive să ne sunați</h2>
+    </div>
 
-        // Background switcher
-        function setBackground(bg) {
-            const body = document.body;
-            const bgButtons = document.querySelectorAll('.bg-btn');
+    <div class="ends rv">
+      <article class="end ticks">
+        <div class="label" data-i18n="endA.label">Pentru proprietari de teren</div>
+        <h3 data-i18n="endA.h3">Aveți teren de eliberat</h3>
+        <p data-i18n="endA.p">Livadă ieșită din rod, plantație bătrână, parcelă năpădită de tufăriș
+           sau teren scos temporar din exploatare. Venim cu tot lanțul de utilaje și plecăm cu masa lemnoasă.</p>
+        <a href="#servicii" class="end-link label"><span data-i18n="endA.link">Vezi serviciile</span> →</a>
+      </article>
 
-            // Save pattern mode state
-            const isPatternMode = body.classList.contains('pattern-mode');
+      <article class="end ticks">
+        <div class="label" data-i18n="endB.label">Pentru cumpărători de biomasă</div>
+        <h3 data-i18n="endB.h3">Aveți nevoie de biomasă</h3>
+        <p data-i18n="endB.p">Tocătură rezultată din livezi defrișate și din plantații energetice:
+           salcie și plop energetic. Transport asigurat cu remorci cu podea mobilă.</p>
+        <a href="#contact" class="end-link label"><span data-i18n="endB.link">Cere condițiile</span> →</a>
+      </article>
+    </div>
+  </div>
+</section>
 
-            // Remove all bg classes
-            body.className = body.className.replace(/bg-\w+/g, '');
+<figure class="band rv" data-band>
+  <video muted loop playsinline preload="none" poster="media/field-poster.jpg" aria-hidden="true">
+    <source src="media/field.mp4" type="video/mp4">
+  </video>
+  <figcaption class="label"><span data-i18n="band.cap">Defrișare în lucru</span> — <i data-i18n="band.cap2">livadă scoasă din rădăcină și tocată pe loc</i></figcaption>
+</figure>
 
-            // Restore pattern mode if it was active
-            if (isPatternMode) {
-                body.classList.add('pattern-mode');
-            }
+<!-- ═══════════════════════════ 03 — SERVICII ═══════════════════════════ -->
+<section id="servicii">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="label"><span data-i18n="svc.label">03 — Servicii</span></div>
+      <h2 class="stamp" data-i18n="svc.h2">Ce executăm</h2>
+    </div>
 
-            // Add new bg class
-            body.classList.add('bg-' + bg);
+    <div class="services rv">
+      <article class="svc">
+        <div class="svc-idx">S—01</div>
+        <h3 data-i18n="s1.t">Recoltarea plantațiilor energetice</h3>
+        <p data-i18n="s1.p">Tăierea culturilor dedicate producerii de biomasă: salcie, plop energetic
+           și alte specii cu ciclu scurt de recoltare. Masa recoltată se toacă și pleacă de pe parcelă ca tocătură.</p>
+      </article>
+      <article class="svc">
+        <div class="svc-idx">S—02</div>
+        <h3 data-i18n="s2.t">Defrișarea livezilor bătrâne</h3>
+        <p data-i18n="s2.p">Scoaterea pomilor din rădăcină cu excavatorul de 18 t, evacuarea completă a
+           materialului și tocarea pe loc a lemnului și a rădăcinilor. Nu rămân cioate și nici grămezi de ars.</p>
+      </article>
+      <article class="svc">
+        <div class="svc-idx">S—03</div>
+        <h3 data-i18n="s3.t">Curățarea terenurilor agricole</h3>
+        <p data-i18n="s3.p">Eliberarea parcelelor de vegetație, tufăriș, arbuști și creșteri
+           necontrolate care blochează lucrările. Pe parcele mici și în spații înguste lucrăm cu excavatorul de 6 t.</p>
+      </article>
+      <article class="svc">
+        <div class="svc-idx">S—04</div>
+        <h3 data-i18n="s4.t">Restaurarea terenurilor</h3>
+        <p data-i18n="s4.p">Readucerea în circuitul agricol a terenurilor scoase temporar din
+           exploatare și rămase neîntreținute. Plecăm cu tot materialul, iar terenul rămâne pregătit pentru lucrări agricole.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-            // Update active state
-            bgButtons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-        }
+<!-- ═══════════════════════════ 04 — UTILAJE ═══════════════════════════ -->
+<section class="fleet" id="utilaje">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="label"><span data-i18n="fleet.label">04 — Lanțul de utilaje</span></div>
+      <h2 class="stamp" data-i18n="fleet.h2">Utilaj propriu, lanț complet</h2>
+    </div>
 
-        // Keyboard shortcuts
-        document.addEventListener('keydown', (e) => {
-            if (e.key === '1') setStyle('pattern');
-            if (e.key === '2') setStyle('simple');
+    <div class="claim rv">
+      <strong data-i18n="fleet.claim">Enverde dispune de un parc propriu, larg, de utilaje specializate —
+      multe dintre ele unice în Republica Moldova.</strong>
+    </div>
+
+    <div class="fleet-grid">
+      <div class="units rv">
+        <div class="unit"><div class="num">U—01</div><div>
+          <h3 data-i18n="f1.t">Parc de autocamioane</h3>
+          <p data-i18n="f1.p">Flotă proprie pentru transportul materialului și al utilajelor.</p></div></div>
+        <div class="unit"><div class="num">U—02</div><div>
+          <h3 data-i18n="f2.t">Excavator 18 t cu graifer pentru biomasă</h3>
+          <p data-i18n="f2.p">Scoaterea pomilor din rădăcină pe suprafețe mari.</p></div></div>
+        <div class="unit"><div class="num">U—03</div><div>
+          <h3 data-i18n="f3.t">Excavator 6 t</h3>
+          <p data-i18n="f3.p">Lucrări pe parcele mici și în spații înguste.</p></div></div>
+        <div class="unit"><div class="num">U—04</div><div>
+          <h3 data-i18n="f4.t">Tocător MUS-MAX pe șasiu MAN</h3>
+          <p data-i18n="f4.p">Tocarea masei lemnoase pe loc, cu suflare directă în remorcă.</p></div></div>
+        <div class="unit"><div class="num">U—05</div><div>
+          <h3 data-i18n="f5.t">ARJES Impaktor 250</h3>
+          <p data-i18n="f5.p">Tocător cu doi arbori pentru rădăcini, tolerant la pământ și pietre.</p></div></div>
+        <div class="unit"><div class="num">U—06</div><div>
+          <h3 data-i18n="f6.t">Forwarder Valmet · Komatsu</h3>
+          <p data-i18n="f6.p">Colectarea și evacuarea materialului direct de pe parcelă.</p></div></div>
+        <div class="unit"><div class="num">U—07</div><div>
+          <h3 data-i18n="f7.t">Remorci cu podea mobilă</h3>
+          <p data-i18n="f7.p">Descărcare fără basculare, direct din remorcă.</p></div></div>
+        <div class="unit"><div class="num">U—08</div><div>
+          <h3 data-i18n="f8.t">Încărcătoare pe roți</h3>
+          <p data-i18n="f8.p">Manipularea grămezilor și încărcarea tocăturii.</p></div></div>
+        <div class="unit unit-more"><div class="num">···</div><div>
+          <h3 data-i18n="f9.t">Și altele</h3>
+          <p data-i18n="f9.p">Parcul se completează în funcție de tipul lucrării.</p></div></div>
+      </div>
+
+      <figure class="fleet-shot rv">
+        <img src="media/fleet-field-1800.jpg" srcset="/media/fleet-field-900.jpg 900w, /media/fleet-field-1800.jpg 1800w" sizes="(max-width: 860px) calc(100vw - 68px), (max-width: 1080px) calc(100vw - 140px), (max-width: 1360px) calc(45vw - 82px), 535px" alt="Cap tractor MAN TGS cu macara Epsilon Palfinger și forwarder forestier la încărcarea materialului lemnos pe teren" loading="lazy" width="1800" height="832" data-i18n-alt="fleet.alt">
+        <figcaption class="label"><span data-i18n="fleet.cap">Încărcare pe parcelă</span> — <i>MAN TGS + forwarder</i></figcaption>
+      </figure>
+    </div>
+
+    <div class="spec rv">
+      <span class="label" data-i18n="spec.label">Date de exploatare</span>
+      <div class="spec-rows">
+        <div class="spec-row"><span class="label" data-i18n="spec.r1">Experiență</span><span class="dots"></span><span class="spec-val" data-i18n="spec.v1">Peste 5 ani</span></div>
+        <div class="spec-row"><span class="label" data-i18n="spec.r2">Suprafețe prelucrate</span><span class="dots"></span><span class="spec-val" data-i18n="spec.v2">Sute de hectare</span></div>
+        <div class="spec-row"><span class="label" data-i18n="spec.r3">Clienți</span><span class="dots"></span><span class="spec-val" data-i18n="spec.v3">Zeci de clienți mulțumiți</span></div>
+        <div class="spec-row"><span class="label" data-i18n="spec.r4">Parcul de utilaje</span><span class="dots"></span><span class="spec-val" data-i18n="spec.v4">Lanț complet, utilaj propriu</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ 05 — DE CE ═══════════════════════════ -->
+<section class="why" id="dece">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="label"><span data-i18n="why.label">05 — De ce Enverde</span></div>
+      <h2 class="stamp" data-i18n="why.h2">Lanțul închis</h2>
+    </div>
+
+    <p class="why-lead rv" data-i18n-html="why.lead">
+      Enverde execută tot lanțul cu utilaj și operatori proprii, fără subcontractori. Nu vă lăsăm
+      grămezile pe margine și nu cumpărăm combustibil de la alții: <b>masa lemnoasă este
+      materia noastră primă.</b> De aceea nu rămâne nimic pe parcelă.
+    </p>
+
+    <div class="why-grid rv">
+      <div class="why-item">
+        <h3 data-i18n="w1.t">Abordare individuală</h3>
+        <p data-i18n="w1.p">Fiecare parcelă se evaluează separat: acces, specie, densitate, termen
+           și condițiile de pe teren.</p>
+      </div>
+      <div class="why-item">
+        <h3 data-i18n="w2.t">Personal calificat</h3>
+        <p data-i18n="w2.p">Operatori cu experiență pe utilaj forestier și agricol, obișnuiți cu
+           teren dificil și cu lucrul în sezon.</p>
+      </div>
+      <div class="why-item">
+        <h3 data-i18n="w3.t">Lanț complet</h3>
+        <p data-i18n="w3.p">De la scoaterea din rădăcină până la transportul final, fără
+           subcontractori și fără etape lăsate în aer.</p>
+      </div>
+      <div class="why-item">
+        <h3 data-i18n="w4.t">Terenul rămâne curat</h3>
+        <p data-i18n="w4.p">Plecăm cu materialul. Parcela rămâne pregătită pentru lucrări agricole,
+           nu plină de grămezi de ars.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════ 06 — ÎNTREBĂRI ═══════════════════════════ -->
+<section class="faq" id="intrebari">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="label"><span data-i18n="faq.label">06 — Întrebări frecvente</span></div>
+      <h2 class="stamp" data-i18n="faq.h2">Ce întreabă proprietarii</h2>
+    </div>
+    <div class="faq-list rv">
+      <details class="faq-item">
+        <summary><span data-i18n="q1.q">Rămân cioatele în sol după defrișare?</span></summary>
+        <p data-i18n="q1.a">Nu. Excavatorul cu graifer scoate pomii cu rădăcină cu tot, iar rădăcinile se mărunțesc separat, cu tocătorul cu doi arbori. Parcela rămâne fără cioate și poate intra în lucrări agricole în același sezon.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="q2.q">Ce se întâmplă cu materialul lemnos rezultat?</span></summary>
+        <p data-i18n="q2.a">Îl luăm de pe teren. Masa lemnoasă se toacă pe loc și se transportă cu remorci cu podea mobilă. Nu lăsăm grămezi la marginea parcelei.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="q3.q">Ce tipuri de terenuri defrișați?</span></summary>
+        <p data-i18n="q3.a">Livezi ieșite din rod, plantații energetice de salcie și plop energetic, parcele năpădite de tufăriș și terenuri agricole scoase temporar din exploatare.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="q4.q">Rădăcinile vin cu pământ și cu pietre. Le puteți prelucra?</span></summary>
+        <p data-i18n="q4.a">Da. Rădăcinile nu intră în tocătorul de lemn. Le mărunțim cu un tocător cu doi arbori ARJES Impaktor 250, care lucrează la turație joasă și cuplu mare și trece peste corpurile străine fără să se blocheze.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="q5.q">Subcontractați lucrările?</span></summary>
+        <p data-i18n="q5.a">Nu. Executăm tot lanțul cu utilaj propriu și cu operatorii noștri, de la evaluarea în teren și scoaterea din rădăcină până la transportul final.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="q6.q">Lucrați în toată Republica Moldova?</span></summary>
+        <p data-i18n="q6.a">Da. Acoperim întreg teritoriul Republicii Moldova. Fiecare parcelă se evaluează separat: acces, specie, densitate și termen.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="q7.q">Cum se desfășoară defrișarea unei livezi?</span></summary>
+        <p data-i18n="q7.a">În cinci etape, toate cu utilajul nostru: evaluăm parcela la fața locului și semnăm contractul; excavatorul de 18 t cu graifer scoate pomii cu rădăcină; forwarderul adună materialul și îl depozitează la drumul de acces; tocătorul MUS-MAX toacă lemnul pe loc, direct în remorcă; rădăcinile se mărunțesc separat, cu tocătorul ARJES Impaktor 250.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="q8.q">Vindeți tocătură din lemn ca biomasă?</span></summary>
+        <p data-i18n="q8.a">Da. Livrăm ca biomasă combustibilă tocătura rezultată din livezile defrișate și din plantațiile energetice de salcie și plop energetic. Transportul îl asigurăm cu remorci cu podea mobilă, care descarcă fără basculare. Condițiile de livrare le discutăm la cerere.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ 07 — CONTACT ═══════════════════════════ -->
+<section class="contact on-machine" id="contact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="label"><span data-i18n="c.label">07 — Contact</span></div>
+      <h2 class="stamp" data-i18n="c.h2">Vă sunăm noi</h2>
+      <p data-i18n="c.p">Lăsați numele și numărul de telefon. Vă sunăm și discutăm parcela:
+         suprafață, acces și termenul în care putem intra cu utilajul.</p>
+    </div>
+
+    <div class="contact-grid rv">
+      <div class="cline">
+        <div class="label" data-i18n="c.mail">Email</div>
+        <!--email_off--><a href="mailto:info@enverde.md">info@enverde.md</a><!--/email_off-->
+      </div>
+      <div class="cline">
+        <div class="label">TikTok</div>
+        <a href="https://www.tiktok.com/@enverde.md" target="_blank" rel="me noopener">@enverde.md</a>
+      </div>
+      <div class="cline">
+        <div class="label" data-i18n="c.geo">Acoperire</div>
+        <span data-i18n="c.geoval">Republica Moldova</span>
+      </div>
+    </div>
+
+    <form class="cform rv" id="contactForm" method="post" action="/api/contact" novalidate>
+      <div class="cform-grid">
+        <label class="field">
+          <span class="label" data-i18n="f.name">Nume</span>
+          <input type="text" name="name" required maxlength="120" autocomplete="name">
+        </label>
+        <label class="field">
+          <span class="label" data-i18n="f.contact">Telefon</span>
+          <input type="tel" name="contact" required maxlength="40" inputmode="tel" autocomplete="tel">
+        </label>
+      </div>
+      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent">
+        <input type="checkbox" name="consent" required>
+        <!--email_off--><span class="consent-text" id="consentText"><span data-i18n="f.cons1">Am citit</span> <a href="/politica-de-confidentialitate/" data-i18n="f.consLink">Politica de confidențialitate</a> <span data-i18n="f.cons2">și sunt de acord cu prelucrarea numelui și a numărului meu de telefon de către SCALELAW SOLUTIONS SRL, operatorul site-ului, pentru a fi contactat(ă) telefonic în legătură cu cererea mea. Pot retrage acordul oricând, scriind la info@applexium.com.</span></span><!--/email_off-->
+      </label>
+      <div class="cform-foot">
+        <button type="submit" class="btn btn-signal" data-i18n="f.send">Comandați un apel</button>
+        <p class="cform-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot label">
+    <span class="foot-mark">
+      <img class="mark" src="/icons/mark-light.png" alt="" width="41" height="64" loading="lazy">
+      <span>en<i>verde</i></span>
+    </span>
+    <span data-i18n="foot.copy">© 2026 Enverde · Energia naturii</span>
+    <nav data-i18n-aria="foot.navAria" aria-label="Navigare în subsol">
+      <a href="#flux"     data-i18n="nav.flux">Fluxul</a>
+      <a href="#servicii" data-i18n="nav.servicii">Servicii</a>
+      <a href="#utilaje"  data-i18n="nav.utilaje">Utilaje</a>
+      <a href="#contact"  data-i18n="nav.contact">Contact</a>
+      <a href="https://www.tiktok.com/@enverde.md" target="_blank" rel="me noopener">TikTok</a>
+      <a href="/politica-de-confidentialitate/" data-i18n="foot.privacy">Confidențialitate</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="cnotice" id="cnotice" role="dialog" aria-modal="false" aria-labelledby="cnoticeTitle" aria-describedby="cnoticeText" hidden>
+  <span class="cnotice-mark" aria-hidden="true"><img src="/icons/mark-light.png" alt="" width="41" height="64" loading="lazy"></span>
+  <div class="cnotice-body">
+    <div class="label" id="cnoticeTitle" data-i18n="ck.title">Cookie</div>
+    <p id="cnoticeText"><span data-i18n="ck.text">Site-ul folosește doar stocare strict necesară: ținem minte că ați văzut acest mesaj și starea asistentului de chat. Fără analiză, fără publicitate, fără urmărire.</span> <a href="/politica-de-confidentialitate/#cookie" data-i18n="ck.more">Detalii</a></p>
+  </div>
+  <div class="cnotice-acts">
+    <button type="button" class="btn" id="cnoticeOk" data-i18n="ck.ok">Am înțeles</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════
+   I18N — RO (base) / RU / EN. The document ships in Romanian; RU and EN
+   are swapped in place. No build step, no routing.
+   ══════════════════════════════════════════════════════════════════════ */
+const I18N = {
+  ro:{
+    'f.sending':'Se trimite…',
+    'f.ok':'Mulțumim. Vă sunăm în curând.',
+    'f.err':'Nu s-a putut trimite. Scrieți-ne la info@enverde.md.',
+    'f.required':'Completați numele și numărul de telefon.',
+    'f.consReq':'Bifați acordul pentru prelucrarea datelor — fără el nu vă putem suna.'
+  },
+  ru:{
+    'doc.title':'Enverde — корчевание, биомасса и расчистка земель в Молдове',
+    'doc.desc':'Enverde расчищает старые сады и заросшие участки по всей Молдове своей техникой: корчевание, измельчение на месте, вывоз. Продаём щепу как биомассу.',
+    'skip':'Перейти к содержанию','nav.aria':'Основная навигация','foot.navAria':'Навигация в подвале',
+    'nav.flux':'Процесс','nav.servicii':'Услуги','nav.utilaje':'Техника','nav.dece':'Почему мы','nav.contact':'Контакты','nav.cta':'Заказать оценку',
+    'hero.eb1':'Техническая карта','hero.eb2':'Биомасса и корчевание','hero.eb3':'Республика Молдова',
+    'hero.h1a':'Старый сад уходит.','hero.h1b':'Земля остаётся.',
+    'hero.sub':'Enverde расчищает старые сады и заросшие участки по всей Республике Молдова собственной техникой. Корчуем деревья вместе с корнями, измельчаем древесину на месте и поставляем щепу как топливную биомассу.',
+    'hero.cta1':'Заказать оценку','hero.cta2':'Смотреть процесс',
+    'roster.l1':'Корчевание','roster.v1':'Экскаватор 18 т с грейфером',
+    'roster.l2':'Сбор','roster.v2':'Форвардер Valmet · Komatsu',
+    'roster.l3':'Измельчение древесины','roster.v3':'Измельчитель MUS-MAX',
+    'roster.l4':'Измельчение корней','roster.v4':'ARJES Impaktor 250',
+    'flux.label':'01 — Процесс работ','flux.h2':'От сада до щепы',
+    'flux.intro':'Один подрядчик на всю цепочку. Мы не передаём этапы субподрядчикам и не оставляем материал на участке — потому что вывезенная древесина и есть наше сырьё.',
+    'st1.t':'Оценка и договор','st1.m':'Выезд на объект',
+    'st1.p':'Выезжаем на объект, оцениваем площадь и объём древесной массы, согласовываем сроки выполнения и заключаем договор.',
+    'st2.t':'Корчевание','st2.m':'Экскаватор 18 т с грейфером для биомассы',
+    'st2.p':'Экскаватор с грейфером выкорчёвывает деревья вместе с корнями. Участок остаётся без пней и может быть введён в сельхозоборот в том же сезоне.',
+    'st3.t':'Сбор и складирование','st3.m':'Форвардер Valmet · Komatsu',
+    'st3.p':'Форвардер собирает деревья и корни по всей площади, вывозит их с участка и складирует компактно у подъездной дороги.',
+    'st4.t':'Измельчение биомассы','st4.m':'Профессиональный измельчитель MUS-MAX на шасси MAN',
+    'st4.p':'Профессиональный измельчитель MUS-MAX перерабатывает древесную массу на месте и подаёт щепу прямо в прицеп. Материал не перегружается дважды.',
+    'st5.t':'Измельчение корней','st5.m':'ARJES Impaktor 250, двухвальный шредер',
+    'st5.p':'Корни не идут в измельчитель древесины: они приходят с землёй и камнями. Их мы дробим отдельно — двухвальным шредером ARJES, который работает на низких оборотах с высоким крутящим моментом и проходит посторонние включения без заклинивания.',
+    'st2.a1':'Экскаватор Doosan с красным грейфером для биомассы, готовый к работе',
+    'st5.a1':'Двухвальный шредер ARJES Impaktor 250 на гусеницах, загрузка корней',
+    'st3.a1':'Форвардер, гружённый выкорчеванными деревьями, на раскорчёванном участке',
+    'st3.a2':'Гидроманипулятор форвардера поднимает древесный материал над прицепом',
+    'st3.a3':'Форвардер рядом с рядом раскорчёванных деревьев на сухом участке',
+    'st4.a1':'Тягач MAN TGS и форвардер у штабеля древесного материала в поле',
+    'st4.a2':'Тягач MAN со сложенным мобильным измельчителем на площадке, засыпанной щепой',
+    'st4.a3':'Мобильный измельчитель MUS-MAX Wood на шасси MAN, вид сбоку',
+    'st4.a4':'Подающий стол мобильного измельчителя с грейфером над ним',
+    'shots.aria':'Фотографии этапа',
+    'term.l1':'На стороне участка','term.v1':'Земля возвращается в сельхозоборот',
+    'term.l2':'На стороне прицепа','term.v2':'Древесина становится топливом',
+    'ends.label':'02 — Два конца','ends.h2':'Одна техника — две причины позвонить',
+    'endA.label':'Для владельцев земли','endA.h3':'У вас участок под расчистку',
+    'endA.p':'Отплодоносивший сад, старая плантация, участок, заросший кустарником, или земля, временно выведенная из оборота. Приезжаем со всей цепочкой техники и увозим древесную массу.',
+    'endA.link':'Смотреть услуги',
+    'endB.label':'Для покупателей биомассы','endB.h3':'Вам нужна биомасса',
+    'endB.p':'Щепа из раскорчёванных садов и энергетических плантаций — ива и энергетический тополь. Доставка прицепами с подвижным полом.',
+    'endB.link':'Запросить условия',
+    'band.cap':'Расчистка в работе','band.cap2':'сад выкорчеван и измельчён на месте',
+    'svc.label':'03 — Услуги','svc.h2':'Что мы выполняем',
+    's1.t':'Уборка энергетических плантаций','s1.p':'Срезка культур, выращиваемых для производства биомассы: ива, энергетический тополь и другие породы с коротким циклом. Убранная масса измельчается и уходит с участка в виде щепы.',
+    's2.t':'Раскорчёвка старых садов','s2.p':'Корчевание деревьев 18-тонным экскаватором, полный вывоз материала и измельчение древесины и корней на месте. Не остаётся ни пней, ни куч под сжигание.',
+    's3.t':'Очистка сельхозугодий','s3.p':'Освобождение участков от растительности, кустарника и неконтролируемой поросли, мешающей полевым работам. На небольших участках и в стеснённых местах работаем 6-тонным экскаватором.',
+    's4.t':'Восстановление земель','s4.p':'Возврат в сельхозоборот земель, временно выведенных из эксплуатации и оставшихся без ухода. Мы вывозим весь материал, и участок остаётся готовым к полевым работам.',
+    'fleet.label':'04 — Парк техники','fleet.h2':'Своя техника, полная цепочка',
+    'fleet.claim':'Enverde располагает собственным большим парком специализированной техники — многие машины существуют в Молдове в единственном экземпляре.',
+    'f1.t':'Парк грузовых автомобилей','f1.p':'Собственный автопарк для перевозки материала и техники.',
+    'f2.t':'Экскаватор 18 т с грейфером для биомассы','f2.p':'Корчевание деревьев на больших площадях.',
+    'f3.t':'Экскаватор 6 т','f3.p':'Работа на небольших участках и в стеснённых условиях.',
+    'f4.t':'Измельчитель MUS-MAX на шасси MAN','f4.p':'Измельчение древесной массы на месте с подачей прямо в прицеп.',
+    'f5.t':'ARJES Impaktor 250','f5.p':'Двухвальный шредер для корней, с допуском на землю и камни.',
+    'f6.t':'Форвардер Valmet · Komatsu','f6.p':'Сбор и вывоз материала прямо с участка.',
+    'f7.t':'Прицепы с подвижным полом','f7.p':'Разгрузка без опрокидывания, прямо из прицепа.',
+    'f8.t':'Колёсные погрузчики','f8.p':'Перевалка штабелей и погрузка щепы.',
+    'f9.t':'И многое другое','f9.p':'Парк дополняется под конкретный тип работ.',
+    'fleet.cap':'Погрузка на участке','fleet.alt':'Тягач MAN TGS с краном Epsilon Palfinger и лесной форвардер при погрузке древесного материала в поле',
+    'spec.label':'Производственные показатели',
+    'spec.r1':'Опыт','spec.r2':'Обработанные площади','spec.r3':'Клиенты','spec.r4':'Парк техники',
+    'spec.v1':'Более 5 лет','spec.v2':'Сотни гектаров','spec.v3':'Десятки довольных клиентов','spec.v4':'Полная цепочка, своя техника',
+    'why.label':'05 — Почему Enverde','why.h2':'Замкнутая цепочка',
+    'why.lead':'Enverde выполняет всю цепочку собственной техникой и своими операторами, без субподрядчиков. Мы не оставляем вам штабеля на краю поля и не покупаем топливо у других: <b>древесная масса — это наше сырьё.</b> Поэтому на участке не остаётся ничего.',
+    'w1.t':'Индивидуальный подход','w1.p':'Каждый участок оценивается отдельно: подъезд, порода, плотность, сроки и условия на месте.',
+    'w2.t':'Квалифицированные операторы','w2.p':'Операторы с опытом работы на лесной и сельхозтехнике, привычные к тяжёлому грунту и сезонной нагрузке.',
+    'w3.t':'Полная цепочка','w3.p':'От корчевания до вывоза — без субподрядчиков и без незакрытых этапов.',
+    'w4.t':'Участок остаётся чистым','w4.p':'Мы уезжаем с материалом. Участок остаётся готовым к полевым работам, а не заваленным штабелями под сжигание.',
+    'nav.faq':'Вопросы',
+    'faq.label':'06 — Частые вопросы','faq.h2':'Что спрашивают владельцы',
+    'q1.q':'Остаются ли пни в земле после раскорчёвки?',
+    'q1.a':'Нет. Экскаватор с грейфером извлекает деревья вместе с корнями, а корни дробятся отдельно двухвальным шредером. Участок остаётся без пней и может быть введён в сельхозоборот в том же сезоне.',
+    'q2.q':'Что происходит с полученной древесиной?',
+    'q2.a':'Мы забираем её с участка. Древесная масса измельчается на месте и вывозится прицепами с подвижным полом. Штабелей на краю поля не остаётся.',
+    'q3.q':'Какие участки вы расчищаете?',
+    'q3.a':'Отплодоносившие сады, энергетические плантации ивы и тополя, участки, заросшие кустарником, и сельхозземли, временно выведенные из оборота.',
+    'q4.q':'Корни приходят с землёй и камнями. Вы можете их переработать?',
+    'q4.a':'Да. Корни не идут в измельчитель древесины. Мы дробим их двухвальным шредером ARJES Impaktor 250, который работает на низких оборотах с высоким крутящим моментом и проходит посторонние включения без заклинивания.',
+    'q5.q':'Передаёте ли вы работы субподрядчикам?',
+    'q5.a':'Нет. Всю цепочку выполняем собственной техникой и своими операторами — от выезда на объект и корчевания до вывоза.',
+    'q6.q':'Работаете ли вы по всей Молдове?',
+    'q6.a':'Да. Мы покрываем всю территорию Республики Молдова. Каждый участок оценивается отдельно: подъезд, порода, плотность и сроки.',
+    'q7.q':'Как проходит раскорчёвка сада?',
+    'q7.a':'В пять этапов, все — нашей техникой: выезжаем на участок, оцениваем его и подписываем договор; 18-тонный экскаватор с грейфером корчует деревья вместе с корнями; форвардер собирает материал и складирует его у подъездной дороги; измельчитель MUS-MAX превращает древесину в щепу на месте, прямо в прицеп; корни дробятся отдельно шредером ARJES Impaktor 250.',
+    'q8.q':'Продаёте ли вы древесную щепу как биомассу?',
+    'q8.a':'Да. Поставляем как топливную биомассу щепу из раскорчёванных садов и энергетических плантаций ивы и энергетического тополя. Доставляем прицепами с подвижным полом, которые разгружаются без опрокидывания. Условия поставки обсуждаем по запросу.',
+    'c.label':'07 — Контакты','c.h2':'Мы перезвоним',
+    'c.p':'Оставьте имя и номер телефона. Перезвоним и обсудим участок: площадь, подъезд и срок, в который сможем зайти техникой.',
+'c.mail':'Email','c.geo':'География работ','c.geoval':'Республика Молдова',
+    'f.name':'Имя','f.contact':'Телефон',
+    'f.cons1':'Я прочитал(а)','f.consLink':'Политику конфиденциальности',
+    'f.cons2':'и согласен(на) на обработку моего имени и номера телефона компанией SCALELAW SOLUTIONS SRL, оператором сайта, чтобы со мной связались по телефону по моей заявке. Согласие можно отозвать в любой момент, написав на info@applexium.com.',
+    'f.consReq':'Отметьте согласие на обработку данных — без него мы не можем вам перезвонить.',
+    'foot.privacy':'Конфиденциальность',
+    'ck.title':'Cookie','ck.text':'Сайт использует только строго необходимое хранилище: мы запоминаем, что вы видели это сообщение, и состояние чат-ассистента. Без аналитики, рекламы и отслеживания.',
+    'ck.more':'Подробнее','ck.ok':'Понятно',
+    'f.send':'Заказать звонок','f.sending':'Отправляем…',
+    'f.ok':'Спасибо. Перезвоним вам в ближайшее время.',
+    'f.err':'Отправить не удалось. Напишите нам на info@enverde.md.',
+    'f.required':'Укажите имя и номер телефона.',
+    'foot.copy':'© 2026 Enverde · Энергия природы'
+  },
+  en:{
+    'doc.title':'Enverde — Land clearing and biomass in Moldova',
+    'doc.desc':'Enverde clears old orchards and overgrown land across Moldova with its own machines: root extraction, on-site chipping, haulage. We sell the woodchip as biomass.',
+    'skip':'Skip to content','nav.aria':'Main navigation','foot.navAria':'Footer navigation',
+    'nav.flux':'Process','nav.servicii':'Services','nav.utilaje':'Machines','nav.dece':'Why us','nav.contact':'Contact','nav.cta':'Request a survey',
+    'hero.eb1':'Technical file','hero.eb2':'Biomass &amp; land clearing','hero.eb3':'Republic of Moldova',
+    'hero.h1a':'The old orchard goes.','hero.h1b':'The land stays.',
+    'hero.sub':'Enverde clears old orchards and overgrown land across the Republic of Moldova with its own machines. We pull the trees out by the root, chip the wood on site and supply the woodchip as biomass fuel.',
+    'hero.cta1':'Request a survey','hero.cta2':'See the process',
+    'roster.l1':'Extraction','roster.v1':'Excavator 18 t with grapple',
+    'roster.l2':'Collection','roster.v2':'Valmet · Komatsu forwarder',
+    'roster.l3':'Wood chipping','roster.v3':'MUS-MAX chipper',
+    'roster.l4':'Root shredding','roster.v4':'ARJES Impaktor 250',
+    'flux.label':'01 — The work chain','flux.h2':'From orchard to woodchip',
+    'flux.intro':'One operator across the whole chain. We do not subcontract stages and we do not leave material behind, because the material taken off your plot is our own feedstock.',
+    'st1.t':'Survey and contract','st1.m':'Site visit',
+    'st1.p':'We come out to the site, assess the area and the volume of woody material, agree the schedule and sign the contract.',
+    'st2.t':'Root extraction','st2.m':'Excavator, 18 t, with biomass grapple',
+    'st2.p':'The grapple excavator pulls the trees out with their roots. The plot is left free of stumps and can go back into cultivation the same season.',
+    'st3.t':'Collection and stockpiling','st3.m':'Valmet · Komatsu forwarder',
+    'st3.p':'The forwarder gathers the trees and roots from across the plot, hauls them off it and stockpiles them compactly at the access road.',
+    'st4.t':'Biomass chipping','st4.m':'Professional MUS-MAX chipper on a MAN chassis',
+    'st4.p':'The professional MUS-MAX chipper processes the woody mass on site and blows the chip straight into the trailer. The material is never handled twice.',
+    'st5.t':'Root shredding','st5.m':'ARJES Impaktor 250 twin-shaft shredder',
+    'st5.p':'Roots never go through the wood chipper: they come out of the ground with soil and stones in them. We shred them separately on a twin-shaft ARJES, which runs at low speed and high torque and passes foreign objects without jamming.',
+    'st2.a1':'A Doosan excavator fitted with a red biomass grapple, ready for work',
+    'st5.a1':'A tracked ARJES Impaktor 250 twin-shaft shredder being fed with roots',
+    'st3.a1':'A forestry forwarder loaded with uprooted trees on a cleared plot',
+    'st3.a2':"The forwarder's hydraulic crane lifting woody material over the bunk",
+    'st3.a3':'A forestry forwarder beside a row of cleared trees on dry ground',
+    'st4.a1':'A MAN TGS tractor unit and a forestry forwarder beside a pile of woody material in a field',
+    'st4.a2':'A MAN tractor unit with the mobile chipper folded down, on a yard covered in woodchip',
+    'st4.a3':'A MUS-MAX Wood mobile chipper mounted on a MAN chassis, side view',
+    'st4.a4':"The mobile chipper's feed table with the grapple above it",
+    'shots.aria':'Stage photographs',
+    'term.l1':'At the plot end','term.v1':'The land goes back into cultivation',
+    'term.l2':'At the trailer end','term.v2':'The wood becomes fuel',
+    'ends.label':'02 — Two ends','ends.h2':'Same machines, two reasons to call',
+    'endA.label':'For landowners','endA.h3':'You have land to clear',
+    'endA.p':'An orchard past its yield, an old plantation, a plot overrun with scrub, or land temporarily out of use. We arrive with the whole machine chain and leave with the woody mass.',
+    'endA.link':'See the services',
+    'endB.label':'For biomass buyers','endB.h3':'You need biomass',
+    'endB.p':'Woodchip from cleared orchards and energy plantations: willow and energy poplar. Delivered on moving-floor trailers.',
+    'endB.link':'Ask for terms',
+    'band.cap':'Clearing in progress','band.cap2':'an orchard pulled out and chipped on site',
+    'svc.label':'03 — Services','svc.h2':'What we do',
+    's1.t':'Harvesting energy plantations','s1.p':'Cutting crops grown for biomass: willow, energy poplar and other short-rotation species. The harvested mass is chipped and leaves the plot as woodchip.',
+    's2.t':'Clearing old orchards','s2.p':'Pulling the trees out by the root with the 18-tonne excavator, full removal of the material and on-site chipping of the wood and roots. No stumps and no burn piles are left behind.',
+    's3.t':'Clearing agricultural land','s3.p':'Freeing plots of vegetation, scrub, brush and uncontrolled growth that blocks fieldwork. On small plots and in tight spaces we work with the 6-tonne excavator.',
+    's4.t':'Land restoration','s4.p':'Returning temporarily withdrawn and unmaintained land to agricultural use. We take all the material away and leave the plot ready for fieldwork.',
+    'fleet.label':'04 — The machine chain','fleet.h2':'Our own machines, the complete chain',
+    'fleet.claim':'Enverde runs its own broad fleet of specialised machinery — several of these machines are the only ones of their kind in the Republic of Moldova.',
+    'f1.t':'Fleet of trucks','f1.p':'Our own fleet for hauling material and moving machines.',
+    'f2.t':'Excavator, 18 t, with biomass grapple','f2.p':'Pulling trees out by the root across large areas.',
+    'f3.t':'Excavator, 6 t','f3.p':'Work on small plots and in tight spaces.',
+    'f4.t':'MUS-MAX chipper on a MAN chassis','f4.p':'On-site chipping, blown straight into the trailer.',
+    'f5.t':'ARJES Impaktor 250','f5.p':'Twin-shaft shredder for roots, tolerant of soil and stones.',
+    'f6.t':'Valmet · Komatsu forwarder','f6.p':'Collecting and hauling material straight off the plot.',
+    'f7.t':'Moving-floor trailers','f7.p':'Unloading without tipping, straight from the trailer.',
+    'f8.t':'Wheel loaders','f8.p':'Moving stockpiles and loading woodchip.',
+    'f9.t':'And more','f9.p':'The fleet is matched to the job at hand.',
+    'fleet.cap':'Loading on the plot','fleet.alt':'A MAN TGS tractor unit with an Epsilon Palfinger crane and a forestry forwarder loading woody material in an open field',
+    'spec.label':'Operating figures',
+    'spec.r1':'Experience','spec.r2':'Area processed','spec.r3':'Clients','spec.r4':'Machine fleet',
+    'spec.v1':'Over 5 years','spec.v2':'Hundreds of hectares','spec.v3':'Dozens of satisfied clients','spec.v4':'Complete chain, owned outright',
+    'why.label':'05 — Why Enverde','why.h2':'The closed loop',
+    'why.lead':'Enverde runs the whole chain with its own machines and operators, with no subcontractors. We do not leave you the piles at the field edge and we do not buy fuel from others: <b>the woody mass is our own feedstock.</b> That is why nothing is left on the plot.',
+    'w1.t':'Case-by-case approach','w1.p':'Every plot is assessed on its own: access, species, density, schedule and ground conditions.',
+    'w2.t':'Qualified operators','w2.p':'Operators experienced on forestry and agricultural machines, used to difficult ground and seasonal pressure.',
+    'w3.t':'Complete chain','w3.p':'From root extraction to final haulage, with no subcontractors and no loose ends.',
+    'w4.t':'The plot is left clean','w4.p':'We leave with the material. The plot is left ready for fieldwork, not covered in piles to burn.',
+    'nav.faq':'Questions',
+    'faq.label':'06 — Frequently asked','faq.h2':'What landowners ask',
+    'q1.q':'Are stumps left in the ground after clearing?',
+    'q1.a':'No. The grapple excavator pulls the trees out with their roots, and the roots are shredded separately on a twin-shaft machine. The plot is left free of stumps and can go back into cultivation the same season.',
+    'q2.q':'What happens to the resulting timber?',
+    'q2.a':'We take it off the plot. The woody mass is chipped on site and hauled away on moving-floor trailers. No piles are left at the field edge.',
+    'q3.q':'What kinds of land do you clear?',
+    'q3.a':'Orchards past their yield, willow and poplar energy plantations, plots overrun with scrub, and farmland temporarily withdrawn from use.',
+    'q4.q':'The roots come out with soil and stones. Can you process them?',
+    'q4.a':'Yes. Roots never go through the wood chipper. We shred them on a twin-shaft ARJES Impaktor 250, which runs at low speed and high torque and passes foreign objects without jamming.',
+    'q5.q':'Do you subcontract the work?',
+    'q5.a':'No. We run the whole chain with our own machines and our own operators, from the site visit and root extraction through to final haulage.',
+    'q6.q':'Do you work across all of Moldova?',
+    'q6.a':'Yes. We cover the whole territory of the Republic of Moldova. Every plot is assessed on its own: access, species, density and schedule.',
+    'q7.q':'How does orchard clearing work?',
+    'q7.a':'In five stages, all with our own machines: we visit and assess the plot and sign the contract; the 18-tonne grapple excavator pulls the trees out by the root; the forwarder gathers the material and stockpiles it by the access road; the MUS-MAX chipper chips the wood on site, straight into the trailer; the roots are shredded separately on the ARJES Impaktor 250.',
+    'q8.q':'Do you sell woodchip as biomass?',
+    'q8.a':'Yes. We supply woodchip from cleared orchards and from willow and energy poplar plantations as biomass fuel. Delivery is on moving-floor trailers, which unload without tipping. Delivery terms are discussed on request.',
+    'c.label':'07 — Contact','c.h2':"We'll call you back",
+    'c.p':"Leave your name and phone number. We'll call and talk the plot through: area, access, and when we can bring the machines in.",
+'c.mail':'Email','c.geo':'Coverage','c.geoval':'Republic of Moldova',
+    'f.name':'Name','f.contact':'Phone',
+    'f.cons1':'I have read the','f.consLink':'Privacy Policy',
+    'f.cons2':'and agree to SCALELAW SOLUTIONS SRL, the operator of this site, processing my name and phone number in order to call me back about my request. I can withdraw this consent at any time by writing to info@applexium.com.',
+    'f.consReq':'Please tick the consent box — without it we cannot call you back.',
+    'foot.privacy':'Privacy',
+    'ck.title':'Cookies','ck.text':'This site only uses strictly necessary storage: we remember that you have seen this notice, and the chat assistant\'s state. No analytics, no advertising, no tracking.',
+    'ck.more':'Details','ck.ok':'Got it',
+    'f.send':'Request a callback','f.sending':'Sending…',
+    'f.ok':'Thank you. We will call you shortly.',
+    'f.err':'Could not send. Please email us at info@enverde.md.',
+    'f.required':'Please enter your name and phone number.',
+    'foot.copy':'© 2026 Enverde · The energy of nature'
+  }
+};
+
+(() => {
+  'use strict';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ═══ language ═══ */
+  const nodes    = [...document.querySelectorAll('[data-i18n]')];
+  const htmlNodes= [...document.querySelectorAll('[data-i18n-html]')];
+  const altNodes = [...document.querySelectorAll('[data-i18n-alt]')];
+  const ariaNodes= [...document.querySelectorAll('[data-i18n-aria]')];
+  const titleEl  = document.querySelector('title');
+  const descEl   = document.querySelector('meta[name="description"]');
+
+  // snapshot the shipped Romanian so RO is restorable without a dictionary
+  const RO = { 'doc.title': titleEl.textContent, 'doc.desc': descEl.content };
+  for (const n of nodes)     RO[n.dataset.i18n]      ??= n.innerHTML;
+  for (const n of htmlNodes) RO[n.dataset.i18nHtml]  ??= n.innerHTML;
+  for (const n of altNodes)  RO[n.dataset.i18nAlt]   ??= n.alt;
+  for (const n of ariaNodes) RO[n.dataset.i18nAria]  ??= n.getAttribute('aria-label');
+  I18N.ro = Object.assign({}, I18N.ro, RO);
+
+  const buttons = [...document.querySelectorAll('#lang button')];
+  let current = 'ro';
+  const t = k => { const d = I18N[current] || I18N.ro; return d[k] !== undefined ? d[k] : (I18N.ro[k] || ''); };
+
+  function apply(lang) {
+    current = lang;
+    const d = I18N[lang] || I18N.ro;
+    const pick = k => (d[k] !== undefined ? d[k] : I18N.ro[k]);
+
+    for (const n of nodes)      { const v = pick(n.dataset.i18n);     if (v !== undefined) n.innerHTML = v; }
+    for (const n of htmlNodes)  { const v = pick(n.dataset.i18nHtml); if (v !== undefined) n.innerHTML = v; }
+    for (const n of altNodes)   { const v = pick(n.dataset.i18nAlt);  if (v !== undefined) n.alt = v; }
+    for (const n of ariaNodes)  { const v = pick(n.dataset.i18nAria); if (v !== undefined) n.setAttribute('aria-label', v); }
+
+    titleEl.textContent = pick('doc.title');
+    descEl.content      = pick('doc.desc');
+    document.documentElement.lang = lang;
+
+    for (const b of buttons) b.setAttribute('aria-current', String(b.dataset.lang === lang));
+    try { localStorage.setItem('enverde.lang', lang); } catch (e) { /* private mode */ }
+  }
+
+  for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.lang));
+
+  let initial = 'ro';
+  try { initial = localStorage.getItem('enverde.lang') || ''; } catch (e) { initial = ''; }
+  if (!initial) {
+    const nav = (navigator.language || 'ro').slice(0, 2).toLowerCase();
+    initial = nav === 'ru' ? 'ru' : (nav === 'ro' ? 'ro' : 'en');
+  }
+  if (initial !== 'ro') apply(initial); else apply('ro');
+
+  /* ═══ nav state ═══ */
+  const nav = document.getElementById('nav');
+  const sentinel = document.createElement('div');
+  sentinel.style.cssText = 'position:absolute;top:70px;left:0;width:1px;height:1px;pointer-events:none';
+  document.body.prepend(sentinel);
+  new IntersectionObserver(([e]) => nav.classList.toggle('set', !e.isIntersecting)).observe(sentinel);
+
+  /* ═══ mobile menu ═══ */
+  const burger = document.getElementById('burger');
+  const links  = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  links.addEventListener('click', e => {
+    if (e.target.closest('a')) {
+      links.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* ═══ reveal ═══ */
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { threshold: .1, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* ═══ CAPTURE COLUMN ═══
+     Material drifts down the gutter, scattered where the page begins and
+     collapsed onto one stream by the time it reaches the contact terminus. */
+  const rail = document.getElementById('rail');
+  const COUNT = innerWidth < 860 ? 22 : 52;
+  const frag = document.createDocumentFragment();
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  for (let i = 0; i < COUNT; i++) {
+    // depth: 0 = far back in the chute, 1 = right at the front
+    const depth = Math.random();
+    const fine  = Math.random() < .3;           // a third of it is sawdust
+    const len   = fine ? rnd(2, 4.5) : rnd(5, 14) * (.55 + depth * .65);
+    const thk   = fine ? len * rnd(.6, 1) : len * rnd(.17, .34);
+
+    const c = document.createElement('i');
+    c.className = 'chip' + (Math.random() < .22 ? ' hot' : '') + (fine ? ' fine' : '');
+    c.style.setProperty('--x',     rnd(-1, 1).toFixed(3));
+    c.style.setProperty('--len',   len.toFixed(1) + 'px');
+    c.style.setProperty('--thk',   Math.max(1.2, thk).toFixed(1) + 'px');
+    // heavier, nearer pieces drop faster and flutter less; fines hang in the air
+    c.style.setProperty('--dur',   rnd(fine ? 9 : 4.2, fine ? 15 : 8.5).toFixed(2) + 's');
+    c.style.setProperty('--delay', (-rnd(0, 15)).toFixed(2) + 's');
+    c.style.setProperty('--sway',  rnd(2, fine ? 11 : 7).toFixed(1) + 'px');
+    c.style.setProperty('--spin',  (rnd(300, 900) * (Math.random() < .5 ? -1 : 1)).toFixed(0) + 'deg');
+    c.style.setProperty('--op',    (.2 + depth * .55).toFixed(2));
+    c.style.setProperty('--blur',  (depth > .72 ? 0 : (.72 - depth) * 1.1).toFixed(2) + 'px');
+    c.appendChild(document.createElement('b'));
+    frag.appendChild(c);
+  }
+  rail.appendChild(frag);
+
+  const hero = document.getElementById('hero');
+  const darkSections = [...document.querySelectorAll('.flux,.fleet,.contact,footer')];
+  const root = document.documentElement;
+  let ticking = false;
+
+  function frame() {
+    ticking = false;
+    const y = scrollY, start = hero.offsetHeight * 0.75;
+    rail.classList.toggle('live', y > start);
+
+    const span = document.body.scrollHeight - innerHeight - start;
+    const p = span > 0 ? Math.min(1, Math.max(0, (y - start) / span)) : 0;
+    root.style.setProperty('--p', p.toFixed(4));
+
+    const mid = y + innerHeight / 2;
+    rail.classList.toggle('over-dark', darkSections.some(s => {
+      const top = s.offsetTop;
+      return mid >= top && mid <= top + s.offsetHeight;
+    }));
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  frame();
+
+  /* ═══ stage photo sliders: native scroll-snap, numbered plate buttons ═══ */
+  document.querySelectorAll('[data-shots]').forEach(fig => {
+    const track = fig.querySelector('.shots-track');
+    const btns  = [...fig.querySelectorAll('.shots-nav button')];
+    const now   = fig.querySelector('.shots-now');
+    if (!track || !btns.length) return;
+
+    btns.forEach((b, i) => b.addEventListener('click', () => {
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+    }));
+
+    let pending = false;
+    track.addEventListener('scroll', () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        btns.forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
+        if (now) now.textContent = String(i + 1).padStart(2, '0');
+      });
+    }, { passive: true });
+  });
+
+  /* ═══ contact form — posts to the Pages Function at /api/contact ═══ */
+  const form = document.getElementById('contactForm');
+  if (form) {
+    const status = form.querySelector('.cform-status');
+    const submit = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        status.className = 'cform-status err';
+        const nameOk = form.elements.name.validity.valid && form.elements.contact.validity.valid;
+        status.textContent = t(nameOk && !form.elements.consent.checked ? 'f.consReq' : 'f.required');
+        form.reportValidity();
+        return;
+      }
+      submit.disabled = true;
+      status.className = 'cform-status';
+      status.textContent = t('f.sending');
+      try {
+        const payload = Object.fromEntries(new FormData(form));
+        payload.lang = current;
+        // proof of consent (Law 195/2024, art. 7(1)): what was ticked, when, under which policy
+        payload.consent = {
+          given: form.elements.consent.checked === true,
+          key: 'callback.v1',
+          version: '2026-10',
+          text: (document.getElementById('consentText').textContent || '').replace(/\s+/g, ' ').trim(),
+          at: new Date().toISOString()
+        };
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
         });
-    </script>
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        form.reset();
+        status.className = 'cform-status ok';
+        status.textContent = t('f.ok');
+      } catch (err) {
+        status.className = 'cform-status err';
+        status.textContent = t('f.err');
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
 
+  /* ═══ cookie notice — informational only: nothing optional runs, so there is
+     nothing to refuse. Acknowledgement is kept for at most 12 months. ═══ */
+  const notice = document.getElementById('cnotice');
+  if (notice) {
+    const KEY = 'enverde.cookie-notice', VER = '2026-10', YEAR = 365 * 864e5;
+    let seen = null;
+    try { seen = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { seen = null; }
+    const fresh = seen && seen.v === VER && (Date.now() - Date.parse(seen.at)) < YEAR;
+    if (!fresh) {
+      notice.hidden = false;
+      const ok = document.getElementById('cnoticeOk');
+      const close = () => {
+        try { localStorage.setItem(KEY, JSON.stringify({ v: VER, at: new Date().toISOString() })); } catch (e) { /* private mode */ }
+        notice.hidden = true;
+      };
+      ok.addEventListener('click', close);
+      notice.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    }
+  }
+
+  /* ═══ the aerial band costs nothing until it is scrolled into view ═══ */
+  const band = document.querySelector('[data-band] video');
+  if (band && !reduced) {
+    const bandIO = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      bandIO.disconnect();
+      band.preload = 'auto';
+      band.load();
+      const go = band.play();
+      if (go && go.catch) go.catch(() => {});
+    }, { rootMargin: '300px 0px' });
+    bandIO.observe(band);
+  }
+
+  /* ═══ hero video: the poster stands in whenever playback is unavailable ═══ */
+  document.querySelectorAll('.hero-media video').forEach(v => {
+    v.addEventListener('error', () => { v.style.display = 'none'; }, true);
+    if (reduced) { v.autoplay = false; v.pause(); }
+    else { const go = v.play(); if (go && go.catch) go.catch(() => {}); }
+  });
+})();
+</script>
+<!-- Enverde AI assistant (Emmi platform). Loaded after the page, in the page's
+     language (/ → ro, /ru/ → ru, /en/ → en); its own language picker handles switches. -->
+<script>
+// Waits for the page's own load so the assistant never competes with the hero for bandwidth.
+window.addEventListener('load', function () {
+  var s = document.createElement('script');
+  var lang = (document.documentElement.lang || 'ro').slice(0, 2);
+  s.src = 'https://app.emmi-agent.com/widget.js';
+  s.defer = true;
+  s.dataset.agentId = 'e0fb5813-17ff-4aec-a2f8-71962da5f9a9';
+  s.dataset.lang = ['ro', 'ru', 'en'].indexOf(lang) > -1 ? lang : 'ro';
+  document.body.appendChild(s);
+});
+</script>
 </body>
 </html>

@@ -2,3 +2,12 @@
 Thumbs.db
 .vscode/
 .idea/
+
+# build output (node build.mjs)
+dist/
+node_modules/
+*.log
+.playwright-mcp/
+# iCloud duplicates
+* 2.*
+* 2
