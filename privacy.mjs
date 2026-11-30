@@ -8,6 +8,7 @@
  */
 
 export const POLICY_VERSION = '2026-10';
+export const POLICY_UPDATED_ISO = '2026-10-03';
 export const POLICY_UPDATED = { ro: '3 octombrie 2026', ru: '3 октября 2026 г.', en: '3 October 2026' };
 
 export const POLICY_PATHS = {
@@ -379,7 +380,7 @@ export function renderPrivacy(code, ORIGIN, LANGS) {
         name: c.h1,
         description: c.desc,
         inLanguage: code,
-        dateModified: '2026-10-03',
+        dateModified: POLICY_UPDATED_ISO,
         isPartOf: { '@id': `${ORIGIN}/#website` },
         publisher: { '@id': `${ORIGIN}/#organization` },
         breadcrumb: { '@id': `${url}#breadcrumb` },

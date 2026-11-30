@@ -18,7 +18,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderPrivacy, POLICY_PATHS, SHELL_CSS } from './privacy.mjs';
+import { renderPrivacy, POLICY_PATHS, POLICY_UPDATED_ISO, SHELL_CSS } from './privacy.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
@@ -275,7 +275,7 @@ ${alternates}
   </url>`).join('\n')}
 ${LANGS.map(l => `  <url>
     <loc>${ORIGIN}/${POLICY_PATHS[l.code]}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${POLICY_UPDATED_ISO}</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
 ${LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${a.code}" href="${ORIGIN}/${POLICY_PATHS[a.code]}"/>`).join('\n')}
